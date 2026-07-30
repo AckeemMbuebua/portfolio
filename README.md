@@ -1,6 +1,11 @@
 # Portfolio d’Ackeem Mbuebua
 
-Portfolio personnel d’Ackeem Mbuebua, développeur front-end et UI/UX Designer basé à Lubumbashi. Le site présente son profil, ses compétences, ses services, trois projets principaux, deux missions d’appui et une sélection de quatre créations graphiques.
+Portfolio personnel d’Ackeem Mbuebua, développeur front-end et designer graphique basé à
+Lubumbashi. L’UI/UX relie les deux dimensions du profil : conception d’interfaces numériques,
+identités visuelles et supports de communication.
+
+Le site présente trois projets principaux, deux missions d’appui clairement identifiées et quatre
+réalisations graphiques.
 
 ## Stack
 
@@ -12,7 +17,7 @@ Portfolio personnel d’Ackeem Mbuebua, développeur front-end et UI/UX Designer
 
 ## Développement local
 
-Prérequis : Node.js 20.19 ou version LTS plus récente, et pnpm 10.
+Prérequis : Node.js 20.19 ou une version LTS plus récente, et pnpm 10.
 
 ```bash
 pnpm install
@@ -25,23 +30,34 @@ Le site est alors disponible sur `http://localhost:4200`.
 
 ```bash
 pnpm test:ci
+pnpm exec tsc -p tsconfig.app.json --noEmit
 pnpm format:check
 pnpm build
 ```
 
 Le build de production est généré dans `dist/portfolio/browser`.
 
-## Déploiement Vercel
+## Médias
 
-Le fichier `vercel.json` configure la commande de build, le dossier de sortie et le repli de toutes les routes vers Angular. Après avoir relié ce dépôt à Vercel, aucun paramètre supplémentaire n’est nécessaire pour lancer le premier build.
+Les médias déployés sont placés dans `public`. Les sources haute définition qui ne doivent pas être
+servies par le site sont conservées dans `assets/sources`.
 
-Avant la mise en ligne définitive, renseigner les contenus encore absents :
+## Informations à configurer avant le déploiement
 
-- adresse e-mail professionnelle et numéro WhatsApp ;
-- profils LinkedIn, GitHub ou autres réseaux retenus ;
-- destination réelle du formulaire de contact ;
-- CV téléchargeable ;
-- captures, résultats, périodes et liens publics manquants pour les projets ;
-- domaine de production, puis URL absolue du sitemap et des métadonnées sociales si nécessaire.
+- adresse e-mail professionnelle ;
+- numéro ou lien WhatsApp ;
+- profils LinkedIn et GitHub ;
+- liens publics de Ukamili DigiPulse et Ukamili Deal Room ;
+- lien public du Groupe Afrimmo, lorsqu’il sera confirmé ;
+- CV téléchargeable ;
+- domaine final et URLs absolues associées.
 
-Le formulaire reste volontairement en mode informatif tant qu’aucune destination d’envoi vérifiée n’est fournie. Aucun contenu de contact ou résultat de projet n’est inventé.
+Les coordonnées se configurent dans `src/app/data/contact.data.ts`. Tant qu’aucun moyen de contact
+réel n’est renseigné, les appels à l’action, la navigation et la section Contact restent masqués.
+
+Ne pas ajouter de secret, de jeton ou d’information sensible dans ce fichier si le dépôt est public.
+
+## Déploiement
+
+Le fichier `vercel.json` contient la configuration nécessaire à un déploiement Vercel. Aucun
+déploiement n’est réalisé automatiquement depuis les scripts du projet.

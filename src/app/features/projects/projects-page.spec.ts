@@ -39,13 +39,13 @@ describe('ProjectsPage', () => {
     expect(missions[0].textContent).toContain('Ukamili DigiPulse');
     expect(missions[1].textContent).toContain('Ukamili Deal Room');
     expect(compiled.querySelectorAll('.support-media img')).toHaveLength(2);
-    expect(compiled.querySelectorAll('.support-media img[loading="lazy"]')).toHaveLength(2);
+    expect(compiled.querySelectorAll('.support-media img[loading="eager"]')).toHaveLength(2);
     expect(compiled.querySelector('.support-grid a')).toBeNull();
     expect(compiled.textContent).not.toContain('URL publique à fournir');
     expect(compiled.textContent).not.toContain('URL_UKAMILI');
   });
 
-  it('should render the four graphic works with one lazy-loaded image each', () => {
+  it('should render the four graphic works with one directly loaded image each', () => {
     const fixture = TestBed.createComponent(ProjectsPage);
     fixture.detectChanges();
 
@@ -60,10 +60,11 @@ describe('ProjectsPage', () => {
       'GoTaxi',
     ]);
     expect(compiled.querySelectorAll('.graphic-work-card__media img')).toHaveLength(4);
-    expect(compiled.querySelectorAll('.graphic-work-card__media img[loading="lazy"]')).toHaveLength(
-      4,
-    );
+    expect(
+      compiled.querySelectorAll('.graphic-work-card__media img[loading="eager"]'),
+    ).toHaveLength(4);
     expect(compiled.querySelectorAll('.graphic-work-card__action')).toHaveLength(4);
+    expect(compiled.querySelector('.graphic-work-card a')).toBeNull();
   });
 
   it('should place graphic design before support missions', () => {

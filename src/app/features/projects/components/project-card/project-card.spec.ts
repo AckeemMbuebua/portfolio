@@ -21,7 +21,7 @@ describe('ProjectCard', () => {
 
     expect(compiled.querySelector('h3')?.textContent).toContain(PORTFOLIO_PROJECTS[0].title);
     expect(image?.alt).toContain('cinolu.org');
-    expect(image?.getAttribute('loading')).toBe('lazy');
+    expect(image?.getAttribute('loading')).toBe('eager');
     expect(compiled.querySelectorAll('app-technology-badge')).toHaveLength(3);
     expect(compiled.querySelector('.project-description')?.textContent).toContain(
       PORTFOLIO_PROJECTS[0].shortDescription,

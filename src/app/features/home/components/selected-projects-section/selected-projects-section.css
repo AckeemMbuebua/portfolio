@@ -3,14 +3,20 @@
 }
 
 .selected-projects {
+  --section-title-font-size: clamp(2rem, 4vw, 3.75rem);
+
   scroll-margin-top: var(--header-height);
   background: var(--color-background);
+}
+
+.selected-projects .section-spacing {
+  padding-block: clamp(4rem, 7vw, 6.5rem);
 }
 
 .section-heading {
   display: grid;
   gap: 2rem;
-  margin-bottom: clamp(3rem, 6vw, 5rem);
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
 }
 
 .section-heading > p {
@@ -22,14 +28,17 @@
 
 .selected-group {
   display: grid;
-  gap: 1.5rem;
-  margin-top: clamp(3rem, 6vw, 5rem);
+  gap: 1.25rem;
+}
+
+.selected-group + .selected-group {
+  margin-top: clamp(3rem, 5vw, 4.5rem);
 }
 
 .selected-group > h3 {
   padding-bottom: 1rem;
   border-bottom: 1px solid var(--color-border);
-  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  font-size: clamp(1.25rem, 2.2vw, 1.75rem);
   font-weight: 550;
   letter-spacing: -0.04em;
 }
@@ -40,7 +49,7 @@ app-project-grid {
 
 .selected-graphic-grid {
   display: grid;
-  gap: clamp(1.5rem, 3vw, 2.5rem);
+  gap: clamp(1.25rem, 2.5vw, 2rem);
 }
 
 .all-works-link {
@@ -49,7 +58,7 @@ app-project-grid {
   width: fit-content;
   align-items: center;
   gap: 0.65rem;
-  margin-top: clamp(3rem, 6vw, 5rem);
+  margin-top: clamp(2.5rem, 5vw, 4rem);
   padding: 0.8rem 1.15rem;
   border-radius: var(--radius-control);
   background: var(--color-foreground);

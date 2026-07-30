@@ -130,9 +130,26 @@
 }
 
 @media (min-width: 64rem) {
+  .header-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  }
+
+  .brand {
+    justify-self: start;
+  }
+
   .desktop-navigation,
   .contact-link {
     display: flex;
+  }
+
+  .desktop-navigation {
+    justify-self: center;
+  }
+
+  .contact-link {
+    justify-self: end;
   }
 
   .menu-toggle {

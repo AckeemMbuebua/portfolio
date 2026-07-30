@@ -4,8 +4,8 @@
 
 .graphic-section {
   scroll-margin-top: calc(var(--header-height) + 1rem);
-  margin-top: clamp(5rem, 10vw, 8rem);
-  padding-top: clamp(3rem, 7vw, 5rem);
+  margin-top: clamp(3.5rem, 6vw, 5rem);
+  padding-top: clamp(2.5rem, 4vw, 3.5rem);
   border-top: 1px solid var(--color-border);
 }
 
@@ -24,7 +24,7 @@
 
 h2 {
   margin-top: 0.75rem;
-  font-size: clamp(2.5rem, 5vw, 4.75rem);
+  font-size: clamp(2rem, 4vw, 3.75rem);
   font-weight: 500;
   letter-spacing: -0.055em;
   line-height: 1;
@@ -38,8 +38,8 @@ h2 {
 
 .graphic-grid {
   display: grid;
-  gap: clamp(2rem, 4vw, 3rem) clamp(1rem, 2vw, 1.5rem);
-  margin-top: clamp(2.5rem, 5vw, 4rem);
+  gap: clamp(1.75rem, 3vw, 2.5rem) clamp(1rem, 2vw, 1.5rem);
+  margin-top: clamp(2rem, 4vw, 3rem);
 }
 
 @media (min-width: 48rem) {

@@ -6,18 +6,24 @@ export interface SkillCategory {
 
 export const SKILL_CATEGORIES: readonly SkillCategory[] = [
   {
-    id: 'front-end',
-    title: 'Front-end',
-    skills: ['Angular', 'TypeScript', 'JavaScript', 'Tailwind CSS', 'React'],
+    id: 'web-development',
+    title: 'Développement web',
+    skills: ['Angular', 'TypeScript', 'JavaScript', 'React', 'Tailwind CSS', 'Git et GitHub'],
   },
   {
-    id: 'back-end-data',
-    title: 'Back-end et données',
-    skills: ['Express.js', 'API REST', 'MariaDB'],
+    id: 'interface-experience',
+    title: 'Interfaces et expérience utilisateur',
+    skills: ['Conception d’interfaces', 'Responsive Design', 'Design systems', 'UI/UX Design'],
   },
   {
-    id: 'design-tools',
-    title: 'Design et outils',
-    skills: ['UI/UX Design', 'Git et GitHub', 'Adobe Photoshop', 'Adobe Illustrator'],
+    id: 'graphic-design',
+    title: 'Design graphique',
+    skills: [
+      'Identité visuelle',
+      'Mise en page',
+      'Supports de communication',
+      'Adobe Photoshop',
+      'Adobe Illustrator',
+    ],
   },
 ];

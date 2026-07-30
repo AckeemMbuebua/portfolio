@@ -8,20 +8,20 @@ export const routes: Routes = [
     children: [
       {
         path: '',
-        title: 'Ackeem Mbuebua — Développeur Front-end et UI/UX Designer à Lubumbashi',
+        title: 'Ackeem Mbuebua — Développeur Front-end et Designer graphique à Lubumbashi',
         data: {
           seoDescription:
-            'Portfolio d’Ackeem Mbuebua, développeur front-end et UI/UX Designer basé à Lubumbashi. Découvrez ses projets web et ses contributions à l’amélioration de plateformes numériques.',
+            'Portfolio d’Ackeem Mbuebua, développeur front-end et designer graphique basé à Lubumbashi. Découvrez ses projets web, ses travaux UI/UX et ses créations visuelles.',
         },
         loadComponent: () =>
           import('./features/home/home-page').then((component) => component.HomePage),
       },
       {
         path: 'projets',
-        title: 'Projets web, logiciels et créatifs — Ackeem Mbuebua',
+        title: 'Projets web et design graphique — Ackeem Mbuebua',
         data: {
           seoDescription:
-            'Découvrez les principaux projets d’Ackeem Mbuebua ainsi que ses contributions en appui sur des plateformes numériques existantes.',
+            'Découvrez les projets numériques, les missions d’appui et les réalisations graphiques d’Ackeem Mbuebua.',
         },
         loadComponent: () =>
           import('./features/projects/projects-page').then((component) => component.ProjectsPage),

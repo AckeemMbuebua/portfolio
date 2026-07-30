@@ -6,6 +6,14 @@ export interface PortfolioExperience {
   description: string;
 }
 
+export interface PortfolioEducation {
+  id: string;
+  title: string;
+  organization: string;
+  year: number;
+  description: string;
+}
+
 export const PORTFOLIO_EXPERIENCES: readonly PortfolioExperience[] = [
   {
     id: 'cinolu-front-end',
@@ -24,10 +32,18 @@ export const PORTFOLIO_EXPERIENCES: readonly PortfolioExperience[] = [
   },
   {
     id: 'smart-concept-founder',
-    title: 'Fondateur',
-    organization: 'Smart Concept RDC',
+    title: 'Fondateur — Smart Concept RDC',
+    organization: 'Initiative créative personnelle',
     period: null,
     description:
-      'Conception de solutions digitales, de supports graphiques et d’identités visuelles pour différents projets.',
+      'Conception de solutions digitales, d’identités visuelles et de supports de communication pour différents projets.',
   },
 ];
+
+export const PORTFOLIO_EDUCATION: PortfolioEducation = {
+  id: 'kadea-web-mobile',
+  title: 'Développeur web & mobile',
+  organization: 'Kadea',
+  year: 2024,
+  description: 'Formation certifiante en développement web et mobile.',
+};

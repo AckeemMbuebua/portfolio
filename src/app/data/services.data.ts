@@ -12,14 +12,14 @@ export const PORTFOLIO_SERVICES: readonly PortfolioService[] = [
   },
   {
     id: 'ui-ux-optimization',
-    title: 'UI/UX et optimisation',
+    title: 'UI/UX et optimisation d’interfaces',
     description:
-      'Normalisation de composants, amélioration des parcours et optimisation d’interfaces existantes.',
+      'Conception d’interfaces, normalisation de composants et amélioration des parcours utilisateurs.',
   },
   {
     id: 'graphic-design',
-    title: 'Design graphique',
+    title: 'Design graphique et identité visuelle',
     description:
-      'Création de supports visuels et d’identités graphiques adaptés aux besoins des organisations.',
+      'Création d’identités visuelles, de supports de communication et de documents graphiques adaptés aux besoins des organisations.',
   },
 ];

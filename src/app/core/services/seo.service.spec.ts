@@ -2,9 +2,15 @@ import { DOCUMENT } from '@angular/common';
 import { TestBed } from '@angular/core/testing';
 import { Meta, Title } from '@angular/platform-browser';
 import { provideRouter } from '@angular/router';
-import { SeoService } from './seo.service';
+import { DEFAULT_PAGE_DESCRIPTION, DEFAULT_PAGE_TITLE, SeoService } from './seo.service';
 
 describe('SeoService', () => {
+  it('should use the front-end and graphic design positioning by default', () => {
+    expect(DEFAULT_PAGE_TITLE).toContain('Développeur Front-end et Designer graphique');
+    expect(DEFAULT_PAGE_DESCRIPTION).toContain('travaux UI/UX');
+    expect(DEFAULT_PAGE_DESCRIPTION).toContain('créations visuelles');
+  });
+
   it('should update page, social and canonical metadata', () => {
     TestBed.configureTestingModule({ providers: [provideRouter([])] });
 

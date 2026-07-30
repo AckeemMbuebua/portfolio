@@ -29,7 +29,7 @@ export interface PortfolioProject {
 export interface SupportMission {
   id: string;
   hasDetailPage: false;
-  liveUrl: string;
+  liveUrl?: string;
   coverImage: string;
   coverImageAlt: string;
   title: string;
@@ -40,15 +40,23 @@ export interface SupportMission {
   contributions: readonly string[];
 }
 
+export type GraphicWorkCategory =
+  'Identité visuelle' | 'Identité de marque' | 'Supports de communication';
+
 export interface GraphicWork {
   id: string;
   title: string;
-  type: string;
-  description: string;
-  coverImage: string;
-  coverImageAlt: string;
-  imageWidth: number;
-  imageHeight: number;
+  category: GraphicWorkCategory;
+  shortDescription: string;
+  coverImage: ProjectImage;
+  gallery?: readonly ProjectImage[];
+  featured: boolean;
+  client?: string;
+  year?: number;
+  role?: string;
+  tools?: readonly string[];
+  deliverables?: readonly string[];
+  publicationAuthorized?: boolean;
 }
 
 export const PROJECT_CATEGORY_LABELS: Readonly<Record<ProjectCategory, string>> = {

@@ -4,7 +4,7 @@ import {
   SupportMission,
 } from '../core/models/portfolio-project.model';
 
-export const PORTFOLIO_PROJECTS = [
+export const PORTFOLIO_PROJECTS: readonly PortfolioProject[] = [
   {
     id: 'cinolu',
     slug: 'cinolu',
@@ -16,7 +16,7 @@ export const PORTFOLIO_PROJECTS = [
     category: 'web-platform',
     featured: true,
     role: 'Développeur front-end',
-    coverImage: '/images/projects/cinolu/cinolu.org.png',
+    coverImage: '/images/projects/cinolu/cinolu.org.webp',
     coverImageAlt: 'Page d’accueil de cinolu.org',
     gallery: [],
     technologies: ['Angular', 'TypeScript', 'Tailwind CSS'],
@@ -33,11 +33,11 @@ export const PORTFOLIO_PROJECTS = [
     hasDetailPage: true,
     title: 'Groupe Afrimmo',
     shortDescription:
-      'Conception et développement d’un site vitrine moderne destiné à présenter les activités, services et réalisations du Groupe Afrimmo.',
+      'Conception et développement de l’interface d’un site vitrine destiné à présenter les activités et les services du Groupe Afrimmo.',
     category: 'real-estate-website',
     featured: true,
     role: 'Développeur front-end',
-    coverImage: '/images/projects/afrimmo/groupeafrimmo.com.png',
+    coverImage: '/images/projects/afrimmo/groupeafrimmo.com.webp',
     coverImageAlt: 'Page d’accueil du site Groupe Afrimmo',
     gallery: [],
     technologies: ['Angular', 'TypeScript', 'Tailwind CSS', 'Vercel'],
@@ -56,11 +56,40 @@ export const PORTFOLIO_PROJECTS = [
     shortDescription:
       'Application académique de quiz informatique permettant aux étudiants de répondre à des questions selon leur promotion et leur niveau de difficulté.',
     category: 'academic-desktop-application',
-    featured: true,
-    role: 'Conception et développement de l’application',
+    featured: false,
+    role: 'Conception et développement académique',
     coverImage: "/images/projects/infoQuiz/Capture d'écran 2026-07-14 094537.png",
     coverImageAlt: 'Écran d’accueil de l’application académique InfoQuiz',
-    gallery: [],
+    gallery: [
+      {
+        src: "/images/projects/infoQuiz/Capture d'écran 2026-07-14 094552.png",
+        alt: 'Écran de connexion à l’espace InfoQuiz avec les champs matricule et mot de passe',
+        caption: 'Connexion à l’application',
+        width: 1109,
+        height: 846,
+      },
+      {
+        src: "/images/projects/infoQuiz/Capture d'écran 2026-07-14 094713.png",
+        alt: 'Tableau de bord administrateur d’InfoQuiz donnant accès aux questions, utilisateurs et résultats',
+        caption: 'Tableau de bord administrateur',
+        width: 1109,
+        height: 842,
+      },
+      {
+        src: "/images/projects/infoQuiz/Capture d'écran 2026-07-14 094728.png",
+        alt: 'Interface de gestion des questions d’InfoQuiz avec filtres, tableau et actions',
+        caption: 'Gestion des questions',
+        width: 1109,
+        height: 842,
+      },
+      {
+        src: "/images/projects/infoQuiz/Capture d'écran 2026-07-14 095319.png",
+        alt: 'Tableau de bord étudiant d’InfoQuiz proposant de commencer un quiz ou consulter l’historique',
+        caption: 'Tableau de bord étudiant',
+        width: 1109,
+        height: 842,
+      },
+    ],
     technologies: ['Java', 'JavaFX', 'MariaDB'],
     contributions: [
       'Création des interfaces',
@@ -69,13 +98,12 @@ export const PORTFOLIO_PROJECTS = [
       'Connexion à la base de données',
     ],
   },
-] as const satisfies readonly PortfolioProject[];
+];
 
-export const SUPPORT_MISSIONS = [
+export const SUPPORT_MISSIONS: readonly SupportMission[] = [
   {
     id: 'ukamili-digipulse',
     hasDetailPage: false,
-    liveUrl: 'URL_UKAMILI_DIGIPULSE_A_REMPLACER',
     coverImage: '/images/projects/Pulse/digiPulse.png',
     coverImageAlt: 'Page d’accueil de la plateforme Ukamili DigiPulse',
     title: 'Ukamili DigiPulse',
@@ -94,7 +122,6 @@ export const SUPPORT_MISSIONS = [
   {
     id: 'ukamili-deal-room',
     hasDetailPage: false,
-    liveUrl: 'URL_UKAMILI_DEAL_ROOM_A_REMPLACER',
     coverImage: '/images/projects/dealRoom/dealRoom.png',
     coverImageAlt: 'Profil utilisateur de la plateforme Ukamili Deal Room',
     title: 'Ukamili Deal Room',
@@ -110,53 +137,66 @@ export const SUPPORT_MISSIONS = [
       'Optimisation de composants et de chargements',
     ],
   },
-] as const satisfies readonly SupportMission[];
+];
 
-export const GRAPHIC_WORKS = [
+export const GRAPHIC_WORKS: readonly GraphicWork[] = [
   {
     id: 'jomaia-tech',
     title: 'JOMAIA TECH',
-    type: 'Identité visuelle',
-    description:
-      'Création d’une identité de marque et déclinaison du logo sur des supports numériques et physiques.',
-    coverImage: '/images/projects/graphic-design/jomaia-tech.webp',
-    coverImageAlt: 'Planche d’identité visuelle de JOMAIA TECH',
-    imageWidth: 1200,
-    imageHeight: 1900,
+    category: 'Identité visuelle',
+    shortDescription:
+      'Identité visuelle et déclinaisons du logo sur différents supports numériques et physiques.',
+    coverImage: {
+      src: '/images/projects/graphic-design/jomaia-tech.webp',
+      alt: 'Planche d’identité visuelle JOMAIA TECH présentant le logo, ses variantes et plusieurs applications sur supports.',
+      width: 1200,
+      height: 1900,
+    },
+    featured: true,
   },
   {
     id: 'oasis-electrical',
     title: 'Oasis Electrical',
-    type: 'Identité visuelle',
-    description:
-      'Conception d’un univers graphique cohérent autour de l’énergie, avec logo, palette et mises en situation.',
-    coverImage: '/images/projects/graphic-design/oasis-electrical.webp',
-    coverImageAlt: 'Présentation de l’identité visuelle d’Oasis Electrical',
-    imageWidth: 1400,
-    imageHeight: 2450,
+    category: 'Identité visuelle',
+    shortDescription:
+      'Univers graphique autour de l’énergie, comprenant logo, palette et mises en situation.',
+    coverImage: {
+      src: '/images/projects/graphic-design/oasis-electrical.webp',
+      alt: 'Planche d’identité visuelle Oasis Electrical présentant le logo, la palette et plusieurs mises en situation.',
+      width: 1400,
+      height: 2450,
+    },
+    featured: false,
   },
   {
     id: 'arice-fashion',
     title: 'Arice Fashion',
-    type: 'Identité de marque',
-    description:
-      'Développement d’un univers visuel destiné à la mode, décliné sur une façade, du textile et du packaging.',
-    coverImage: '/images/projects/graphic-design/arice-fashion.webp',
-    coverImageAlt: 'Déclinaisons de l’identité de marque Arice Fashion',
-    imageWidth: 1400,
-    imageHeight: 1400,
+    category: 'Identité de marque',
+    shortDescription:
+      'Déclinaison d’une identité de marque dans les univers de la mode, du textile et du packaging.',
+    coverImage: {
+      src: '/images/projects/graphic-design/arice-fashion.webp',
+      alt: 'Déclinaisons de l’identité Arice Fashion sur une façade, du textile et du packaging.',
+      width: 1400,
+      height: 1400,
+    },
+    featured: false,
   },
   {
     id: 'gotaxi',
     title: 'GoTaxi',
-    type: 'Supports de communication',
-    description:
-      'Conception de supports imprimés destinés à présenter l’application et ses différents services.',
-    coverImage: '/images/projects/graphic-design/gotaxi.webp',
-    coverImageAlt: 'Dépliant promotionnel conçu pour GoTaxi',
-    imageWidth: 1400,
-    imageHeight: 1120,
+    category: 'Supports de communication',
+    shortDescription:
+      'Supports imprimés destinés à présenter l’application et ses principaux services.',
+    coverImage: {
+      src: '/images/projects/graphic-design/gotaxi.webp',
+      alt: 'Dépliant promotionnel GoTaxi présentant l’application et ses différents services.',
+      width: 1400,
+      height: 1120,
+    },
+    featured: true,
   },
-] as const satisfies readonly GraphicWork[];
+];
 
 export const FEATURED_PROJECTS = PORTFOLIO_PROJECTS.filter((project) => project.featured);
+export const FEATURED_GRAPHIC_WORKS = GRAPHIC_WORKS.filter((work) => work.featured);

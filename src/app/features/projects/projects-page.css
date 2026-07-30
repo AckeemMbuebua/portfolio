@@ -143,10 +143,12 @@ h1 {
 
 h2 {
   margin-top: 0.75rem;
-  font-size: clamp(2rem, 4vw, 3.75rem);
+  color: var(--color-foreground);
+  font-family: var(--font-sans);
+  font-size: var(--section-heading-font-size);
   font-weight: 500;
   letter-spacing: -0.055em;
-  line-height: 1;
+  line-height: var(--section-heading-line-height);
 }
 
 .catalogue-heading + app-project-grid {

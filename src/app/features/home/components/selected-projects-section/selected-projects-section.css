@@ -3,8 +3,6 @@
 }
 
 .selected-projects {
-  --section-title-font-size: clamp(2rem, 4vw, 3.75rem);
-
   scroll-margin-top: var(--header-height);
   background: var(--color-background);
 }

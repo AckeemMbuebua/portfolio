@@ -26,4 +26,6 @@
 
 :root {
   --header-height: 4.5rem;
+  --section-heading-font-size: clamp(2.75rem, 7vw, 5.75rem);
+  --section-heading-line-height: 0.97826087;
 }

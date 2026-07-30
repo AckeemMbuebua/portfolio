@@ -1,0 +1,34 @@
+<section id="competences" class="skills-section" aria-labelledby="skills-title">
+  <div class="site-container section-spacing">
+    <div class="skills-heading">
+      <app-section-title
+        headingId="skills-title"
+        eyebrow="Compétences"
+        index="04"
+        title="Une pratique qui relie code, produit et identité visuelle."
+      />
+
+      <p>
+        Un socle volontairement ciblé autour du développement front-end, de l’intégration de données
+        et de la conception d’interfaces.
+      </p>
+    </div>
+
+    <div class="skill-groups" aria-label="Compétences par domaine">
+      @for (category of categories; track category.id; let index = $index) {
+        <article class="skill-group">
+          <header>
+            <span aria-hidden="true">{{ formatIndex(index) }}</span>
+            <h3>{{ category.title }}</h3>
+          </header>
+
+          <ul>
+            @for (skill of category.skills; track skill) {
+              <li>{{ skill }}</li>
+            }
+          </ul>
+        </article>
+      }
+    </div>
+  </div>
+</section>

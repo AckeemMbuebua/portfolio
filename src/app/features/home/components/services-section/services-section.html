@@ -1,0 +1,30 @@
+<section id="services" class="services-section" aria-labelledby="services-title">
+  <div class="site-container section-spacing">
+    <div class="services-heading">
+      <app-section-title
+        headingId="services-title"
+        eyebrow="Services"
+        index="05"
+        title="Concevoir, construire et améliorer des produits utiles."
+      />
+
+      <p>
+        Des interventions ciblées en développement web, amélioration d’interfaces et création
+        visuelle.
+      </p>
+    </div>
+
+    <div class="service-list">
+      @for (service of services; track service.id; let index = $index) {
+        <article class="service-card">
+          <header>
+            <span class="service-index" aria-hidden="true">{{ formatIndex(index) }}</span>
+            <h3>{{ service.title }}</h3>
+          </header>
+
+          <p class="service-description">{{ service.description }}</p>
+        </article>
+      }
+    </div>
+  </div>
+</section>

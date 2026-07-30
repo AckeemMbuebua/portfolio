@@ -1,0 +1,13 @@
+:host {
+  display: block;
+}
+
+app-about-section,
+app-selected-projects-section,
+app-skills-section,
+app-services-section,
+app-experience-section,
+app-contact-section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 62rem;
+}

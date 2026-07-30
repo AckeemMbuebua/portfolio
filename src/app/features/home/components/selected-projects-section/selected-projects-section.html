@@ -1,0 +1,19 @@
+<section id="projets" class="selected-projects" aria-labelledby="selected-projects-title">
+  <div class="site-container section-spacing">
+    <div class="section-heading">
+      <app-section-title
+        headingId="selected-projects-title"
+        eyebrow="Projets sélectionnés"
+        index="03"
+        title="Des produits pensés pour des usages concrets."
+      />
+
+      <p>
+        Trois réalisations qui présentent mon travail en développement front-end, amélioration
+        d’interfaces et conception d’expériences numériques.
+      </p>
+    </div>
+
+    <app-project-grid [projects]="projects" />
+  </div>
+</section>

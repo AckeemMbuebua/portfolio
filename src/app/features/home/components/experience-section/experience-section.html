@@ -1,0 +1,39 @@
+<section id="parcours" class="experience-section" aria-labelledby="experience-title">
+  <div class="site-container section-spacing">
+    <div class="experience-heading">
+      <app-section-title
+        headingId="experience-title"
+        eyebrow="Parcours"
+        index="06"
+        title="Des expériences construites au contact de produits réels."
+      />
+
+      <p>
+        Trois expériences qui retracent mon évolution en développement front-end, UI/UX et design
+        graphique.
+      </p>
+    </div>
+
+    <div class="experience-timeline">
+      @for (experience of experiences; track experience.id; let index = $index) {
+        <article class="experience-item">
+          <div class="timeline-marker" aria-hidden="true">
+            <span>{{ formatIndex(index) }}</span>
+          </div>
+
+          <header>
+            @if (experience.period) {
+              <p class="experience-period">{{ experience.period }}</p>
+            }
+            <h3>{{ experience.title }}</h3>
+            <p class="experience-organization">{{ experience.organization }}</p>
+          </header>
+
+          <div class="experience-content">
+            <p class="experience-description">{{ experience.description }}</p>
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>

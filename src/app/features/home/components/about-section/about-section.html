@@ -1,0 +1,34 @@
+<section id="a-propos" class="about-section" aria-labelledby="about-title">
+  <div class="site-container section-spacing">
+    <app-section-title
+      headingId="about-title"
+      eyebrow="À propos de moi"
+      index="02"
+      title="Je transforme des besoins réels en expériences numériques claires."
+    />
+
+    <div class="about-grid">
+      <div class="about-copy">
+        <p>
+          Je suis développeur front-end basé à Lubumbashi. Je travaille principalement avec Angular,
+          TypeScript et Tailwind CSS pour concevoir des interfaces modernes, responsives et faciles
+          à utiliser. J’interviens également en appui sur des plateformes existantes afin de
+          normaliser les composants, améliorer l’expérience utilisateur et optimiser certains
+          comportements.
+        </p>
+      </div>
+
+      <aside class="about-aside" aria-label="Informations professionnelles">
+        <div class="details-panel">
+          <p class="panel-label">En bref</p>
+
+          <ul>
+            @for (highlight of profileHighlights; track highlight) {
+              <li>{{ highlight }}</li>
+            }
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>

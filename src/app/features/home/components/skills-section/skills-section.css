@@ -1,0 +1,122 @@
+:host {
+  display: block;
+}
+
+.skills-section {
+  scroll-margin-top: var(--header-height);
+  background: var(--color-surface);
+}
+
+.skills-heading {
+  display: grid;
+  gap: 2rem;
+  margin-bottom: clamp(3rem, 7vw, 5.5rem);
+}
+
+.skills-heading > p {
+  max-width: 36rem;
+  color: var(--color-muted);
+  font-size: clamp(1rem, 1.5vw, 1.125rem);
+  line-height: 1.7;
+}
+
+.skill-groups {
+  display: grid;
+  gap: 1rem;
+}
+
+.skill-group {
+  min-width: 0;
+  padding: clamp(1.4rem, 3vw, 2rem);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-background);
+}
+
+.skill-group:first-child {
+  border-color: var(--color-foreground);
+  background: var(--color-foreground);
+  color: var(--color-surface);
+}
+
+.skill-group header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.skill-group:first-child header {
+  border-color: rgb(255 255 255 / 0.14);
+}
+
+.skill-group header span {
+  color: var(--color-primary);
+  font-size: 0.625rem;
+  font-weight: 650;
+}
+
+.skill-group:first-child header span {
+  color: var(--color-secondary);
+}
+
+.skill-group h3 {
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+}
+
+.skill-group ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.skill-group li {
+  padding: 0.5rem 0.7rem;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-surface);
+  color: var(--color-muted);
+  font-size: 0.75rem;
+}
+
+.skill-group:first-child li {
+  border-color: rgb(255 255 255 / 0.14);
+  background: rgb(255 255 255 / 0.06);
+  color: rgb(255 255 255 / 0.75);
+}
+
+@media (min-width: 48rem) {
+  .skill-groups {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .skill-group:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 64rem) {
+  .skills-heading {
+    grid-template-columns: minmax(0, 1.35fr) minmax(20rem, 0.65fr);
+    align-items: end;
+  }
+
+  .skills-heading > p {
+    padding-bottom: 0.5rem;
+  }
+
+  .skill-groups {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .skill-group:last-child {
+    grid-column: auto;
+  }
+}

@@ -1,11 +1,11 @@
 <article class="graphic-work-card">
   <div class="graphic-work-card__media">
     <img
-      [src]="work().coverImage.src"
-      [alt]="work().coverImage.alt"
+      [src]="work().coverImage.src || '/images/projects/project-placeholder.svg'"
+      [alt]="work().coverImage.alt || work().title"
       [width]="work().coverImage.width"
       [height]="work().coverImage.height"
-      loading="lazy"
+      loading="eager"
       decoding="async"
     />
   </div>
@@ -66,36 +66,39 @@
     (click)="onDialogClick($event)"
   >
     @if (dialogOpen()) {
-      <div class="graphic-dialog__header">
-        <div>
-          <p>{{ work().category }}</p>
-          <h2 [id]="'graphic-dialog-title-' + work().id">{{ work().title }}</h2>
+      <div class="graphic-dialog__content">
+        <div class="graphic-dialog__media">
+          <img
+            [src]="work().coverImage.src || '/images/projects/project-placeholder.svg'"
+            [alt]="work().coverImage.alt || work().title"
+            [width]="work().coverImage.width"
+            [height]="work().coverImage.height"
+            decoding="async"
+          />
         </div>
 
-        <button
-          #closeButton
-          class="graphic-dialog__close"
-          type="button"
-          [attr.aria-label]="'Fermer le visuel ' + work().title"
-          (click)="closeDialog()"
-        >
-          <svg aria-hidden="true" viewBox="0 0 24 24">
-            <path d="M6 6 18 18M18 6 6 18" />
-          </svg>
-        </button>
+        <div class="graphic-dialog__details">
+          <button
+            #closeButton
+            class="graphic-dialog__close"
+            type="button"
+            [attr.aria-label]="'Fermer le visuel ' + work().title"
+            (click)="closeDialog()"
+          >
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M6 6 18 18M18 6 6 18" />
+            </svg>
+          </button>
+
+          <div>
+            <p class="graphic-dialog__category">{{ work().category }}</p>
+            <h2 [id]="'graphic-dialog-title-' + work().id">{{ work().title }}</h2>
+            <p class="graphic-dialog__description" [id]="'graphic-dialog-description-' + work().id">
+              {{ work().shortDescription }}
+            </p>
+          </div>
+        </div>
       </div>
-
-      <p class="graphic-dialog__description" [id]="'graphic-dialog-description-' + work().id">
-        {{ work().shortDescription }}
-      </p>
-
-      <img
-        [src]="work().coverImage.src"
-        [alt]="work().coverImage.alt"
-        [width]="work().coverImage.width"
-        [height]="work().coverImage.height"
-        decoding="async"
-      />
     }
   </dialog>
 </article>

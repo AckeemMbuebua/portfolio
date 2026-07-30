@@ -22,14 +22,19 @@ describe('GraphicWorkCard', () => {
 
     const dialog = compiled.querySelector<HTMLDialogElement>('dialog')!;
     const title = compiled.querySelector(`#${dialog.getAttribute('aria-labelledby')}`);
+    const dialogStyle = getComputedStyle(dialog);
 
     const cover = compiled.querySelector<HTMLImageElement>('.graphic-work-card__media img')!;
     const coverStyle = getComputedStyle(cover);
 
     expect(coverStyle.objectFit).toBe('contain');
-    expect(coverStyle.width).toBe('100%');
-    expect(coverStyle.height).toBe('100%');
+    expect(coverStyle.position).toBe('absolute');
+    expect(dialogStyle.position).toBe('fixed');
+    expect(dialogStyle.margin).toBe('auto');
     expect(dialog.hasAttribute('open')).toBe(true);
+    expect(compiled.querySelector('.graphic-dialog__content')).toBeTruthy();
+    expect(compiled.querySelector('.graphic-dialog__media img')).toBeTruthy();
+    expect(compiled.querySelector('.graphic-dialog__details')).toBeTruthy();
     expect(document.activeElement).toBe(
       compiled.querySelector<HTMLButtonElement>('.graphic-dialog__close'),
     );

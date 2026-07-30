@@ -11,9 +11,12 @@
 }
 
 .graphic-work-card__media {
+  --graphic-card-media-padding: clamp(0.75rem, 2vw, 1.25rem);
+
+  position: relative;
   display: grid;
   overflow: hidden;
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 5 / 4;
   place-items: center;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-card);
@@ -21,9 +24,11 @@
 }
 
 .graphic-work-card__media img {
+  position: absolute;
+  inset: var(--graphic-card-media-padding);
   display: block;
-  width: 100%;
-  height: 100%;
+  width: calc(100% - (2 * var(--graphic-card-media-padding)));
+  height: calc(100% - (2 * var(--graphic-card-media-padding)));
   object-fit: contain;
   object-position: center;
 }
@@ -46,7 +51,7 @@
 
 h3 {
   margin-top: 0.55rem;
-  font-size: clamp(1.6rem, 2.75vw, 2.25rem);
+  font-size: clamp(1.15rem, 2vw, 1.5rem);
   font-weight: 550;
   letter-spacing: -0.045em;
 }
@@ -108,31 +113,66 @@ h3 {
 }
 
 .graphic-dialog {
-  width: min(90vw, 68.75rem);
+  position: fixed;
+  inset: 0;
+  width: min(94vw, 70rem);
   max-width: none;
-  max-height: 90vh;
-  overflow: auto;
-  padding: clamp(1rem, 3vw, 2rem);
+  max-height: 92vh;
+  margin: auto;
+  overflow: hidden;
+  padding: 0;
   border: 0;
-  border-radius: var(--radius-card);
+  border-radius: 1rem;
   background: var(--color-surface);
   color: var(--color-foreground);
   box-shadow: 0 2rem 6rem rgb(2 8 23 / 0.35);
 }
 
 .graphic-dialog::backdrop {
-  background: rgb(2 8 23 / 0.78);
+  background: rgb(2 6 23 / 0.76);
   backdrop-filter: blur(4px);
 }
 
-.graphic-dialog__header {
+.graphic-dialog__content {
   display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 1rem;
+  max-height: 92vh;
+  flex-direction: column;
+  overflow-y: auto;
 }
 
-.graphic-dialog__header p {
+.graphic-dialog__media {
+  display: grid;
+  min-height: 0;
+  flex: 0 0 auto;
+  align-items: safe center;
+  justify-items: center;
+  padding: clamp(1rem, 3vw, 2rem);
+  background: #f1f5f9;
+}
+
+.graphic-dialog__media img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  margin: auto;
+  object-fit: contain;
+  object-position: center;
+}
+
+.graphic-dialog__details {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  flex: 0 0 auto;
+  justify-content: center;
+  flex-direction: column;
+  padding: 4.5rem clamp(1.25rem, 3vw, 2rem) clamp(1.5rem, 3vw, 2rem);
+  border-top: 1px solid var(--color-border);
+  background: var(--color-surface);
+}
+
+.graphic-dialog__category {
   color: var(--color-primary);
   font-size: 0.75rem;
   font-weight: 650;
@@ -142,12 +182,15 @@ h3 {
 
 .graphic-dialog h2 {
   margin-top: 0.45rem;
-  font-size: clamp(2rem, 5vw, 4rem);
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
   font-weight: 550;
   letter-spacing: -0.05em;
 }
 
 .graphic-dialog__close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
   display: grid;
   width: 2.75rem;
   height: 2.75rem;
@@ -169,19 +212,31 @@ h3 {
 }
 
 .graphic-dialog__description {
-  max-width: 44rem;
+  max-width: 30rem;
   margin-top: 1rem;
   color: var(--color-muted);
   font-size: 1rem;
   line-height: 1.65;
 }
 
-.graphic-dialog > img {
-  display: block;
-  width: 100%;
-  height: auto;
-  margin-top: 1.5rem;
-  object-fit: contain;
+@media (min-width: 48rem) {
+  .graphic-dialog__content {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(16rem, 20rem);
+    overflow: hidden;
+  }
+
+  .graphic-dialog__media {
+    min-height: min(44rem, 92vh);
+    overflow: auto;
+  }
+
+  .graphic-dialog__details {
+    min-height: 0;
+    overflow-y: auto;
+    border-top: 0;
+    border-left: 1px solid var(--color-border);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

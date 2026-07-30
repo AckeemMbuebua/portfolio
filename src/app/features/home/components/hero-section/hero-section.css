@@ -45,10 +45,11 @@ app-hero-visual {
 h1 {
   max-width: 8ch;
   margin-top: 1.5rem;
-  font-size: clamp(2.6rem, 5.5vw, 5.5rem);
-  font-weight: 550;
-  letter-spacing: -0.065em;
-  line-height: 0.82;
+  font-family: var(--font-sans);
+  font-size: var(--section-heading-font-size);
+  font-weight: 500;
+  letter-spacing: -0.055em;
+  line-height: var(--section-heading-line-height);
 }
 
 h1 span {

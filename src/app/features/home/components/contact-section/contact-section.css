@@ -3,7 +3,6 @@
 }
 
 .contact-section {
-  scroll-margin-top: var(--header-height);
   background: var(--color-primary-soft);
 }
 
@@ -12,22 +11,44 @@
   gap: clamp(2rem, 6vw, 5rem);
 }
 
+.contact-introduction {
+  display: grid;
+  align-content: start;
+  gap: 1.5rem;
+}
+
+.contact-description {
+  max-width: 38rem;
+  color: var(--color-muted);
+  line-height: 1.7;
+}
+
 .contact-links {
   display: grid;
+  overflow: hidden;
   border-radius: var(--radius-card);
   background: var(--color-foreground);
   color: var(--color-surface);
 }
 
-.contact-links a {
+.contact-link,
+.contact-location {
   display: grid;
   gap: 0.35rem;
   padding: 1.25rem;
   border-bottom: 1px solid rgb(255 255 255 / 0.16);
+}
+
+.contact-link {
   text-decoration: none;
 }
 
-.contact-links a:last-child {
+.contact-link--primary {
+  padding-block: 1.5rem;
+  background: rgb(255 255 255 / 0.05);
+}
+
+.contact-location {
   border-bottom: 0;
 }
 
@@ -42,6 +63,20 @@
   overflow-wrap: anywhere;
   font-size: clamp(1rem, 2vw, 1.25rem);
   font-weight: 550;
+}
+
+@media (min-width: 48rem) {
+  .contact-links {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .contact-link:nth-child(odd) {
+    border-right: 1px solid rgb(255 255 255 / 0.16);
+  }
+
+  .contact-location {
+    grid-column: 1 / -1;
+  }
 }
 
 @media (min-width: 64rem) {

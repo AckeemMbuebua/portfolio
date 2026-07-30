@@ -2,24 +2,39 @@
   <section id="contact" class="contact-section" aria-labelledby="contact-title">
     <div class="site-container section-spacing">
       <div class="contact-layout">
-        <app-section-title
-          headingId="contact-title"
-          eyebrow="Contact"
-          index="07"
-          title="Construisons quelque chose d’utile ensemble."
-        />
+        <div class="contact-introduction">
+          <app-section-title
+            headingId="contact-title"
+            eyebrow="Contact"
+            index="07"
+            title="Parlons de votre projet"
+          />
+
+          <p class="contact-description">
+            Pour une collaboration, une opportunité professionnelle ou un projet, vous pouvez me
+            contacter directement par e-mail ou sur WhatsApp.
+          </p>
+        </div>
 
         <div class="contact-links" aria-label="Moyens de contact">
           @for (link of links(); track link.label) {
             <a
+              class="contact-link"
+              [class.contact-link--primary]="link.primary"
               [href]="link.href"
               [attr.target]="link.external ? '_blank' : null"
               [attr.rel]="link.external ? 'noopener noreferrer' : null"
+              [attr.aria-label]="link.accessibleLabel"
             >
               <span>{{ link.label }}</span>
               <strong>{{ link.value }}</strong>
             </a>
           }
+
+          <div class="contact-location">
+            <span>Localisation</span>
+            <strong>{{ information().location }}</strong>
+          </div>
         </div>
       </div>
     </div>

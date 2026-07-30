@@ -1,19 +1,36 @@
 export interface ContactInformation {
-  email?: string;
-  whatsapp?: string;
-  linkedin?: string;
-  github?: string;
+  name: string;
+  email: string;
+  phoneDisplay: string;
+  phoneInternational: string;
+  whatsappUrl: string;
+  githubUrl: string;
+  linkedinUrl: string;
+  instagramUrl: string;
   location: string;
-  availableForWork?: boolean;
+  availableForWork: boolean;
 }
 
 export const CONTACT_INFORMATION: ContactInformation = {
-  location: 'Lubumbashi, République démocratique du Congo',
+  name: 'Ackeem Mbuebua',
+  email: 'mbueuaka@gmail.com',
+  phoneDisplay: '+243 970 228 283',
+  phoneInternational: '+243970228283',
+  whatsappUrl: 'https://wa.me/243970228283',
+  githubUrl: 'https://github.com/AckeemMbuebua',
+  linkedinUrl: 'https://www.linkedin.com/in/ackeem-mbuebua/',
+  instagramUrl: 'https://www.instagram.com/ackeemmbuebua/',
+  location: 'Lubumbashi, RDC',
+  availableForWork: true,
 };
 
 export function hasConfiguredContact(information: ContactInformation): boolean {
   return Boolean(
-    information.email || information.whatsapp || information.linkedin || information.github,
+    information.email ||
+    information.whatsappUrl ||
+    information.linkedinUrl ||
+    information.githubUrl ||
+    information.instagramUrl,
   );
 }
 

@@ -7,13 +7,11 @@
       </p>
 
       <div class="projects-introduction">
-        <h1 id="projects-page-title">
-          Des projets numériques et graphiques, avec des rôles clairement définis.
-        </h1>
+        <h1 id="projects-page-title">Projets web, missions d’appui et travaux graphiques.</h1>
 
         <p>
-          Cette sélection regroupe mes projets principaux, mes contributions en appui et mes travaux
-          de design graphique.
+          La page distingue les projets développés, les interventions sur des produits existants et
+          les créations graphiques.
         </p>
       </div>
 
@@ -54,16 +52,18 @@
         <div class="support-grid">
           @for (mission of supportMissions; track mission.id) {
             <article class="support-card">
-              <div class="support-media">
-                <img
-                  [src]="mission.coverImage"
-                  [alt]="mission.coverImageAlt"
-                  width="1600"
-                  height="1000"
-                  loading="eager"
-                  decoding="async"
-                />
-              </div>
+              @if (mission.coverImage; as coverImage) {
+                <div class="support-media">
+                  <img
+                    [src]="coverImage.src"
+                    [alt]="coverImage.alt"
+                    [width]="coverImage.width"
+                    [height]="coverImage.height"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+              }
 
               <p class="support-type">{{ mission.type }}</p>
               <h3>{{ mission.title }}</h3>
@@ -81,20 +81,6 @@
                   <li>{{ contribution }}</li>
                 }
               </ul>
-
-              @if (mission.liveUrl) {
-                <div class="support-footer">
-                  <a
-                    class="support-link"
-                    [href]="mission.liveUrl"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    [attr.aria-label]="'Voir le site ' + mission.title + ' dans un nouvel onglet'"
-                  >
-                    Voir le site
-                  </a>
-                </div>
-              }
             </article>
           }
         </div>

@@ -29,10 +29,10 @@
 
     <div class="site-container project-cover">
       <img
-        [src]="project.coverImage"
-        [alt]="project.coverImageAlt"
-        width="1600"
-        height="1000"
+        [src]="project.coverImage.src"
+        [alt]="project.coverImage.alt"
+        [width]="project.coverImage.width"
+        [height]="project.coverImage.height"
         loading="eager"
         decoding="async"
         fetchpriority="high"
@@ -93,7 +93,7 @@
         </div>
       </section>
 
-      @if (project.gallery.length > 0) {
+      @if (project.gallery?.length) {
         <section
           class="case-study-section case-study-section--stacked"
           aria-labelledby="project-gallery-title"
@@ -104,13 +104,13 @@
           </div>
 
           <div class="project-gallery">
-            @for (image of project.gallery; track image.src) {
+            @for (image of project.gallery ?? []; track image.src) {
               <figure>
                 <img
                   [src]="image.src"
                   [alt]="image.alt"
-                  [width]="image.width ?? 1600"
-                  [height]="image.height ?? 1000"
+                  [width]="image.width"
+                  [height]="image.height"
                   loading="lazy"
                   decoding="async"
                 />

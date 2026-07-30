@@ -254,29 +254,6 @@ h2 {
   line-height: 1.45;
 }
 
-.support-footer {
-  margin-top: auto;
-  padding-top: 1.5rem;
-}
-
-.support-link {
-  display: inline-flex;
-  min-height: 2.75rem;
-  align-items: center;
-  padding-inline: 1rem;
-  border-radius: var(--radius-control);
-  background: var(--color-foreground);
-  color: var(--color-surface);
-  font-size: 0.8125rem;
-  font-weight: 600;
-  text-decoration: none;
-}
-
-.support-link:focus-visible {
-  outline: 3px solid color-mix(in srgb, var(--color-primary) 40%, transparent);
-  outline-offset: 3px;
-}
-
 @media (min-width: 48rem) {
   .support-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));

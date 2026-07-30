@@ -8,17 +8,19 @@ export const PORTFOLIO_PROJECTS: readonly PortfolioProject[] = [
   {
     id: 'cinolu',
     slug: 'cinolu',
-    hasDetailPage: true,
     liveUrl: 'https://cinolu.org',
     title: 'cinolu.org',
     shortDescription:
-      'Participation à la refonte et à l’amélioration des interfaces de CINOLU, avec un travail particulier sur la cohérence visuelle, le responsive et l’expérience utilisateur.',
+      'J’ai participé à la refonte de cinolu.org en développant et en ajustant plusieurs interfaces Angular, avec un travail sur les composants, le responsive et les espaces publics et utilisateurs.',
     category: 'web-platform',
     featured: true,
     role: 'Développeur front-end',
-    coverImage: '/images/projects/cinolu/cinolu.org.webp',
-    coverImageAlt: 'Page d’accueil de cinolu.org',
-    gallery: [],
+    coverImage: {
+      src: '/images/projects/cinolu/cinolu.org.webp',
+      alt: 'Page d’accueil de cinolu.org',
+      width: 1913,
+      height: 942,
+    },
     technologies: ['Angular', 'TypeScript', 'Tailwind CSS'],
     contributions: [
       'Développement et amélioration d’interfaces Angular',
@@ -30,16 +32,18 @@ export const PORTFOLIO_PROJECTS: readonly PortfolioProject[] = [
   {
     id: 'groupe-afrimmo',
     slug: 'groupe-afrimmo',
-    hasDetailPage: true,
     title: 'Groupe Afrimmo',
     shortDescription:
-      'Conception et développement de l’interface d’un site vitrine destiné à présenter les activités et les services du Groupe Afrimmo.',
+      'J’ai développé l’interface du site vitrine du Groupe Afrimmo afin de présenter ses activités et ses services en français et en anglais.',
     category: 'real-estate-website',
     featured: true,
     role: 'Développeur front-end',
-    coverImage: '/images/projects/afrimmo/groupeafrimmo.com.webp',
-    coverImageAlt: 'Page d’accueil du site Groupe Afrimmo',
-    gallery: [],
+    coverImage: {
+      src: '/images/projects/afrimmo/groupeafrimmo.com.webp',
+      alt: 'Page d’accueil du site Groupe Afrimmo',
+      width: 1906,
+      height: 903,
+    },
     technologies: ['Angular', 'TypeScript', 'Tailwind CSS', 'Vercel'],
     contributions: [
       'Développement de l’interface',
@@ -51,39 +55,42 @@ export const PORTFOLIO_PROJECTS: readonly PortfolioProject[] = [
   {
     id: 'infoquiz',
     slug: 'infoquiz',
-    hasDetailPage: true,
     title: 'InfoQuiz',
     shortDescription:
       'Application académique de quiz informatique permettant aux étudiants de répondre à des questions selon leur promotion et leur niveau de difficulté.',
     category: 'academic-desktop-application',
     featured: false,
     role: 'Conception et développement académique',
-    coverImage: "/images/projects/infoQuiz/Capture d'écran 2026-07-14 094537.png",
-    coverImageAlt: 'Écran d’accueil de l’application académique InfoQuiz',
+    coverImage: {
+      src: '/images/projects/infoquiz/infoquiz-accueil.webp',
+      alt: 'Écran d’accueil de l’application académique InfoQuiz',
+      width: 1111,
+      height: 842,
+    },
     gallery: [
       {
-        src: "/images/projects/infoQuiz/Capture d'écran 2026-07-14 094552.png",
+        src: '/images/projects/infoquiz/infoquiz-connexion.webp',
         alt: 'Écran de connexion à l’espace InfoQuiz avec les champs matricule et mot de passe',
         caption: 'Connexion à l’application',
         width: 1109,
         height: 846,
       },
       {
-        src: "/images/projects/infoQuiz/Capture d'écran 2026-07-14 094713.png",
+        src: '/images/projects/infoquiz/infoquiz-administration.webp',
         alt: 'Tableau de bord administrateur d’InfoQuiz donnant accès aux questions, utilisateurs et résultats',
         caption: 'Tableau de bord administrateur',
         width: 1109,
         height: 842,
       },
       {
-        src: "/images/projects/infoQuiz/Capture d'écran 2026-07-14 094728.png",
+        src: '/images/projects/infoquiz/infoquiz-questions.webp',
         alt: 'Interface de gestion des questions d’InfoQuiz avec filtres, tableau et actions',
         caption: 'Gestion des questions',
         width: 1109,
         height: 842,
       },
       {
-        src: "/images/projects/infoQuiz/Capture d'écran 2026-07-14 095319.png",
+        src: '/images/projects/infoquiz/infoquiz-etudiant.webp',
         alt: 'Tableau de bord étudiant d’InfoQuiz proposant de commencer un quiz ou consulter l’historique',
         caption: 'Tableau de bord étudiant',
         width: 1109,
@@ -103,13 +110,16 @@ export const PORTFOLIO_PROJECTS: readonly PortfolioProject[] = [
 export const SUPPORT_MISSIONS: readonly SupportMission[] = [
   {
     id: 'ukamili-digipulse',
-    hasDetailPage: false,
-    coverImage: '/images/projects/Pulse/digiPulse.png',
-    coverImageAlt: 'Page d’accueil de la plateforme Ukamili DigiPulse',
+    coverImage: {
+      src: '/images/projects/ukamili/digipulse.webp',
+      alt: 'Page d’accueil de la plateforme Ukamili DigiPulse',
+      width: 1917,
+      height: 943,
+    },
     title: 'Ukamili DigiPulse',
     type: 'Plateforme numérique',
     description:
-      'Intervention en appui sur une plateforme existante afin de normaliser plusieurs interfaces, améliorer certains parcours utilisateurs et optimiser des comportements front-end.',
+      'Mission d’appui front-end sur une plateforme existante : normalisation de composants, ajustement de plusieurs interfaces et correction de problèmes de navigation et d’affichage.',
     role: 'Appui front-end et UI/UX',
     technologies: ['Base44', 'React', 'Tailwind CSS'],
     contributions: [
@@ -121,13 +131,10 @@ export const SUPPORT_MISSIONS: readonly SupportMission[] = [
   },
   {
     id: 'ukamili-deal-room',
-    hasDetailPage: false,
-    coverImage: '/images/projects/dealRoom/dealRoom.png',
-    coverImageAlt: 'Profil utilisateur de la plateforme Ukamili Deal Room',
     title: 'Ukamili Deal Room',
     type: 'Plateforme numérique',
     description:
-      'Participation à l’amélioration d’une plateforme existante, notamment sur la cohérence des tableaux de bord, la normalisation visuelle et les performances de certaines interfaces.',
+      'Mission d’appui front-end sur une plateforme existante, centrée sur les tableaux de bord, la cohérence visuelle des composants et l’optimisation de certains chargements.',
     role: 'Appui front-end, normalisation et optimisation',
     technologies: ['Base44', 'React', 'Tailwind CSS'],
     contributions: [
@@ -145,7 +152,13 @@ export const GRAPHIC_WORKS: readonly GraphicWork[] = [
     title: 'JOMAIA TECH',
     category: 'Identité visuelle',
     shortDescription:
-      'Identité visuelle et déclinaisons du logo sur différents supports numériques et physiques.',
+      'Logo et déclinaisons sur papeterie, textile, signalétique et supports numériques.',
+    thumbnailImage: {
+      src: '/images/projects/graphic-design/jomaia-tech-thumbnail.webp',
+      alt: 'Aperçu de la planche d’identité visuelle JOMAIA TECH.',
+      width: 632,
+      height: 1000,
+    },
     coverImage: {
       src: '/images/projects/graphic-design/jomaia-tech.webp',
       alt: 'Planche d’identité visuelle JOMAIA TECH présentant le logo, ses variantes et plusieurs applications sur supports.',
@@ -159,7 +172,13 @@ export const GRAPHIC_WORKS: readonly GraphicWork[] = [
     title: 'Oasis Electrical',
     category: 'Identité visuelle',
     shortDescription:
-      'Univers graphique autour de l’énergie, comprenant logo, palette et mises en situation.',
+      'Logo, palette et mises en situation pour une identité visuelle liée au secteur de l’énergie.',
+    thumbnailImage: {
+      src: '/images/projects/graphic-design/oasis-electrical-thumbnail.webp',
+      alt: 'Aperçu de la planche d’identité visuelle Oasis Electrical.',
+      width: 571,
+      height: 1000,
+    },
     coverImage: {
       src: '/images/projects/graphic-design/oasis-electrical.webp',
       alt: 'Planche d’identité visuelle Oasis Electrical présentant le logo, la palette et plusieurs mises en situation.',
@@ -172,8 +191,13 @@ export const GRAPHIC_WORKS: readonly GraphicWork[] = [
     id: 'arice-fashion',
     title: 'Arice Fashion',
     category: 'Identité de marque',
-    shortDescription:
-      'Déclinaison d’une identité de marque dans les univers de la mode, du textile et du packaging.',
+    shortDescription: 'Déclinaisons du logo sur façade, textile, papeterie et packaging.',
+    thumbnailImage: {
+      src: '/images/projects/graphic-design/arice-fashion-thumbnail.webp',
+      alt: 'Aperçu des déclinaisons de l’identité Arice Fashion.',
+      width: 1000,
+      height: 1000,
+    },
     coverImage: {
       src: '/images/projects/graphic-design/arice-fashion.webp',
       alt: 'Déclinaisons de l’identité Arice Fashion sur une façade, du textile et du packaging.',
@@ -186,8 +210,13 @@ export const GRAPHIC_WORKS: readonly GraphicWork[] = [
     id: 'gotaxi',
     title: 'GoTaxi',
     category: 'Supports de communication',
-    shortDescription:
-      'Supports imprimés destinés à présenter l’application et ses principaux services.',
+    shortDescription: 'Dépliant imprimé présentant l’application et ses principaux services.',
+    thumbnailImage: {
+      src: '/images/projects/graphic-design/gotaxi-thumbnail.webp',
+      alt: 'Aperçu du dépliant promotionnel GoTaxi.',
+      width: 1000,
+      height: 800,
+    },
     coverImage: {
       src: '/images/projects/graphic-design/gotaxi.webp',
       alt: 'Dépliant promotionnel GoTaxi présentant l’application et ses différents services.',

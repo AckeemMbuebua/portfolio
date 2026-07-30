@@ -1,11 +1,11 @@
 <article class="project-card">
   <div class="project-media">
     <img
-      [src]="project().coverImage"
-      [alt]="project().coverImageAlt"
-      width="1600"
-      height="1000"
-      loading="eager"
+      [src]="project().coverImage.src"
+      [alt]="project().coverImage.alt"
+      [width]="project().coverImage.width"
+      [height]="project().coverImage.height"
+      loading="lazy"
       decoding="async"
     />
   </div>

@@ -5,33 +5,28 @@ export interface ProjectImage {
   src: string;
   alt: string;
   caption?: string;
-  width?: number;
-  height?: number;
+  width: number;
+  height: number;
 }
 
 export interface PortfolioProject {
   id: string;
   slug: string;
-  hasDetailPage: true;
   liveUrl?: string;
   title: string;
   shortDescription: string;
   category: ProjectCategory;
   featured: boolean;
   role: string;
-  coverImage: string;
-  coverImageAlt: string;
-  gallery: readonly ProjectImage[];
+  coverImage: ProjectImage;
+  gallery?: readonly ProjectImage[];
   technologies: readonly string[];
   contributions: readonly string[];
 }
 
 export interface SupportMission {
   id: string;
-  hasDetailPage: false;
-  liveUrl?: string;
-  coverImage: string;
-  coverImageAlt: string;
+  coverImage?: ProjectImage;
   title: string;
   type: string;
   description: string;
@@ -48,15 +43,9 @@ export interface GraphicWork {
   title: string;
   category: GraphicWorkCategory;
   shortDescription: string;
+  thumbnailImage: ProjectImage;
   coverImage: ProjectImage;
-  gallery?: readonly ProjectImage[];
   featured: boolean;
-  client?: string;
-  year?: number;
-  role?: string;
-  tools?: readonly string[];
-  deliverables?: readonly string[];
-  publicationAuthorized?: boolean;
 }
 
 export const PROJECT_CATEGORY_LABELS: Readonly<Record<ProjectCategory, string>> = {

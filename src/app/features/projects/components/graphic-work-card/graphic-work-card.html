@@ -1,11 +1,11 @@
 <article class="graphic-work-card">
   <div class="graphic-work-card__media">
     <img
-      [src]="work().coverImage.src || '/images/projects/project-placeholder.svg'"
-      [alt]="work().coverImage.alt || work().title"
-      [width]="work().coverImage.width"
-      [height]="work().coverImage.height"
-      loading="eager"
+      [src]="work().thumbnailImage.src"
+      [alt]="work().thumbnailImage.alt"
+      [width]="work().thumbnailImage.width"
+      [height]="work().thumbnailImage.height"
+      loading="lazy"
       decoding="async"
     />
   </div>
@@ -14,35 +14,6 @@
     <p class="graphic-work-card__category">{{ work().category }}</p>
     <h3>{{ work().title }}</h3>
     <p class="graphic-work-card__description">{{ work().shortDescription }}</p>
-
-    @if (work().client || work().year || work().role || work().tools?.length) {
-      <dl class="graphic-work-card__details">
-        @if (work().client) {
-          <div>
-            <dt>Client</dt>
-            <dd>{{ work().client }}</dd>
-          </div>
-        }
-        @if (work().year) {
-          <div>
-            <dt>Année</dt>
-            <dd>{{ work().year }}</dd>
-          </div>
-        }
-        @if (work().role) {
-          <div>
-            <dt>Rôle</dt>
-            <dd>{{ work().role }}</dd>
-          </div>
-        }
-        @if (work().tools?.length) {
-          <div>
-            <dt>Outils</dt>
-            <dd>{{ work().tools?.join(', ') }}</dd>
-          </div>
-        }
-      </dl>
-    }
 
     <button
       class="graphic-work-card__action"
@@ -60,8 +31,8 @@
   <dialog
     #dialog
     class="graphic-dialog"
-    [attr.aria-labelledby]="'graphic-dialog-title-' + work().id"
-    [attr.aria-describedby]="'graphic-dialog-description-' + work().id"
+    [attr.aria-labelledby]="dialogOpen() ? 'graphic-dialog-title-' + work().id : null"
+    [attr.aria-describedby]="dialogOpen() ? 'graphic-dialog-description-' + work().id : null"
     (cancel)="onDialogCancel($event)"
     (click)="onDialogClick($event)"
   >
@@ -69,8 +40,8 @@
       <div class="graphic-dialog__content">
         <div class="graphic-dialog__media">
           <img
-            [src]="work().coverImage.src || '/images/projects/project-placeholder.svg'"
-            [alt]="work().coverImage.alt || work().title"
+            [src]="work().coverImage.src"
+            [alt]="work().coverImage.alt"
             [width]="work().coverImage.width"
             [height]="work().coverImage.height"
             decoding="async"

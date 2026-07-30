@@ -42,8 +42,9 @@ Le build de production est généré dans `dist/portfolio/browser`.
 
 ## Configuration avant mise en ligne
 
-Les coordonnées réelles se configurent dans `src/app/data/contact.data.ts`. Tant qu’aucun moyen de
-contact n’est renseigné, les appels à l’action, la navigation et la section Contact restent masqués.
+Les coordonnées professionnelles et les liens sociaux sont centralisés dans
+`src/app/data/contact.data.ts`. Les boutons, la navigation et la section Contact utilisent cette
+source unique.
 
 Restent également à confirmer avant publication : les liens publics du Groupe Afrimmo et des deux
 missions Ukamili, le CV téléchargeable, ainsi que le domaine final. Le domaine permettra de finaliser

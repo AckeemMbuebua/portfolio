@@ -25,6 +25,9 @@ describe('HeroSection', () => {
     expect(compiled.querySelector<HTMLAnchorElement>('.hero-actions a')?.getAttribute('href')).toBe(
       '/projets',
     );
+    expect(compiled.querySelector<HTMLImageElement>('.profile-portrait')?.alt).toBe(
+      'Portrait d’Ackeem Mbuebua',
+    );
     expect(compiled.textContent).not.toContain('Disponible pour collaborer');
   });
 

@@ -1,0 +1,10 @@
+<div class="section-title">
+  <p class="section-kicker">
+    @if (index(); as sectionIndex) {
+      <span aria-hidden="true">{{ sectionIndex }}</span>
+    }
+    {{ eyebrow() }}
+  </p>
+
+  <h2 [id]="headingId()">{{ title() }}</h2>
+</div>

@@ -1,0 +1,32 @@
+@if (open()) {
+  <nav id="mobile-navigation" class="mobile-navigation" aria-label="Navigation mobile">
+    <div class="site-container mobile-navigation-inner">
+      <p class="navigation-label">Navigation</p>
+
+      <div class="navigation-links">
+        @for (item of items(); track item.label; let index = $index) {
+          <a
+            [routerLink]="item.route"
+            [fragment]="item.fragment"
+            routerLinkActive
+            [routerLinkActiveOptions]="{
+              paths: item.route === '/projets' ? 'subset' : 'exact',
+              queryParams: 'ignored',
+              matrixParams: 'ignored',
+              fragment: item.route === '/projets' ? 'ignored' : 'exact',
+            }"
+            ariaCurrentWhenActive="page"
+            (click)="closeRequested.emit()"
+          >
+            <span aria-hidden="true">0{{ index + 1 }}</span>
+            {{ item.label }}
+          </a>
+        }
+      </div>
+
+      <div class="navigation-meta">
+        <p>Développeur Front-end &amp; UI/UX Designer</p>
+      </div>
+    </div>
+  </nav>
+}

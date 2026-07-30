@@ -1,0 +1,54 @@
+<header class="site-header" [class.site-header--scrolled]="isScrolled()">
+  <div class="site-container header-inner">
+    <a class="brand" routerLink="/" aria-label="Ackeem Mbuebua — Accueil">
+      <span class="brand-mark" aria-hidden="true">AM</span>
+      <span class="brand-name">Ackeem Mbuebua</span>
+    </a>
+
+    <nav class="desktop-navigation" aria-label="Navigation principale">
+      @for (item of navigationItems; track item.label) {
+        <a
+          [routerLink]="item.route"
+          [fragment]="item.fragment"
+          routerLinkActive
+          [routerLinkActiveOptions]="{
+            paths: item.route === '/projets' ? 'subset' : 'exact',
+            queryParams: 'ignored',
+            matrixParams: 'ignored',
+            fragment: item.route === '/projets' ? 'ignored' : 'exact',
+          }"
+          ariaCurrentWhenActive="page"
+        >
+          {{ item.label }}
+        </a>
+      }
+    </nav>
+
+    <a class="contact-link" routerLink="/" fragment="contact">Me contacter</a>
+
+    <button
+      class="menu-toggle"
+      type="button"
+      aria-controls="mobile-navigation"
+      [attr.aria-expanded]="isMobileNavigationOpen()"
+      [attr.aria-label]="isMobileNavigationOpen() ? 'Fermer le menu' : 'Ouvrir le menu'"
+      (click)="toggleMobileNavigation()"
+    >
+      @if (isMobileNavigationOpen()) {
+        <svg aria-hidden="true" viewBox="0 0 24 24">
+          <path d="M6 6 18 18M18 6 6 18" />
+        </svg>
+      } @else {
+        <svg aria-hidden="true" viewBox="0 0 24 24">
+          <path d="M4 8h16M4 16h16" />
+        </svg>
+      }
+    </button>
+  </div>
+</header>
+
+<app-mobile-navigation
+  [open]="isMobileNavigationOpen()"
+  [items]="navigationItems"
+  (closeRequested)="closeMobileNavigation()"
+/>

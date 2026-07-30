@@ -1,0 +1,11 @@
+@layer utilities {
+  .site-container {
+    width: min(calc(100% - (2 * var(--spacing-gutter))), var(--container-content));
+    min-width: 0;
+    margin-inline: auto;
+  }
+
+  .section-spacing {
+    padding-block: var(--spacing-section);
+  }
+}

@@ -1,0 +1,29 @@
+@theme static {
+  --font-sans: 'Outfit', ui-sans-serif, system-ui, sans-serif;
+
+  --color-background: #f8fafc;
+  --color-surface: #ffffff;
+  --color-foreground: #0f172a;
+  --color-muted: #475569;
+  --color-border: #e2e8f0;
+  --color-primary: #0f4c81;
+  --color-primary-hover: #0b3c66;
+  --color-primary-soft: #e8f1f8;
+  --color-secondary: #0ea5e9;
+  --color-accent: #f59e0b;
+
+  --container-content: 80rem;
+
+  --spacing-gutter: clamp(1.25rem, 4vw, 2.5rem);
+  --spacing-section: clamp(5rem, 10vw, 8rem);
+
+  --radius-control: 0.75rem;
+  --radius-card: 1rem;
+
+  --shadow-soft: 0 12px 32px rgb(15 23 42 / 0.06);
+  --shadow-lifted: 0 20px 50px rgb(15 23 42 / 0.1);
+}
+
+:root {
+  --header-height: 4.5rem;
+}

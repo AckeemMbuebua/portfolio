@@ -1,0 +1,22 @@
+<footer class="site-footer">
+  <div class="site-container footer-inner">
+    <div class="footer-introduction">
+      <a class="footer-brand" routerLink="/" aria-label="Ackeem Mbuebua — Accueil">
+        <span aria-hidden="true">AM</span>
+        Ackeem Mbuebua
+      </a>
+      <p>Développeur Front-end &amp; UI/UX Designer</p>
+    </div>
+
+    <nav aria-label="Navigation du pied de page">
+      @for (item of navigationItems; track item.label) {
+        <a [routerLink]="item.route" [fragment]="item.fragment">{{ item.label }}</a>
+      }
+    </nav>
+
+    <div class="footer-bottom">
+      <p>© {{ currentYear }} Ackeem Mbuebua. Tous droits réservés.</p>
+      <p>Conçu et développé avec attention à Lubumbashi.</p>
+    </div>
+  </div>
+</footer>

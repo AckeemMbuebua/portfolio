@@ -1,0 +1,50 @@
+import { DOCUMENT } from '@angular/common';
+import { Component, HostListener, Renderer2, effect, inject, signal } from '@angular/core';
+import { RouterLink, RouterLinkActive } from '@angular/router';
+import { MAIN_NAVIGATION } from '../../core/constants/navigation.constants';
+import { MobileNavigation } from '../mobile-navigation/mobile-navigation';
+
+@Component({
+  selector: 'app-header',
+  imports: [RouterLink, RouterLinkActive, MobileNavigation],
+  templateUrl: './header.html',
+  styleUrl: './header.css',
+})
+export class Header {
+  protected readonly navigationItems = MAIN_NAVIGATION;
+  protected readonly isScrolled = signal(false);
+  protected readonly isMobileNavigationOpen = signal(false);
+
+  private readonly document = inject(DOCUMENT);
+  private readonly renderer = inject(Renderer2);
+
+  constructor() {
+    effect(() => {
+      if (this.isMobileNavigationOpen()) {
+        this.renderer.setStyle(this.document.body, 'overflow', 'hidden');
+      } else {
+        this.renderer.removeStyle(this.document.body, 'overflow');
+      }
+    });
+  }
+
+  protected toggleMobileNavigation(): void {
+    this.isMobileNavigationOpen.update((isOpen) => !isOpen);
+  }
+
+  protected closeMobileNavigation(): void {
+    this.isMobileNavigationOpen.set(false);
+  }
+
+  @HostListener('window:scroll')
+  protected onWindowScroll(): void {
+    this.isScrolled.set(window.scrollY > 16);
+  }
+
+  @HostListener('window:resize')
+  protected onWindowResize(): void {
+    if (window.innerWidth >= 1024) {
+      this.closeMobileNavigation();
+    }
+  }
+}

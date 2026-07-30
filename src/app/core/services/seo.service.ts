@@ -7,7 +7,7 @@ import { filter } from 'rxjs';
 export const DEFAULT_PAGE_TITLE =
   'Ackeem Mbuebua — Développeur Front-end et Designer graphique à Lubumbashi';
 export const DEFAULT_PAGE_DESCRIPTION =
-  'Portfolio d’Ackeem Mbuebua, développeur front-end et designer graphique basé à Lubumbashi. Découvrez ses projets web, ses travaux UI/UX et ses créations visuelles.';
+  'Portfolio d’Ackeem Mbuebua, développeur front-end et designer graphique basé à Lubumbashi. Découvrez ses projets web, ses travaux UI/UX et ses réalisations graphiques.';
 
 interface PageMetadata {
   title: string;

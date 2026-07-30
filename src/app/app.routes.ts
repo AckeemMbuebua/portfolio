@@ -11,7 +11,7 @@ export const routes: Routes = [
         title: 'Ackeem Mbuebua — Développeur Front-end et Designer graphique à Lubumbashi',
         data: {
           seoDescription:
-            'Portfolio d’Ackeem Mbuebua, développeur front-end et designer graphique basé à Lubumbashi. Découvrez ses projets web, ses travaux UI/UX et ses créations visuelles.',
+            'Portfolio d’Ackeem Mbuebua, développeur front-end et designer graphique basé à Lubumbashi. Découvrez ses projets web, ses travaux UI/UX et ses réalisations graphiques.',
         },
         loadComponent: () =>
           import('./features/home/home-page').then((component) => component.HomePage),

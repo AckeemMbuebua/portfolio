@@ -20,6 +20,6 @@ export const PORTFOLIO_SERVICES: readonly PortfolioService[] = [
     id: 'graphic-design',
     title: 'Design graphique et identité visuelle',
     description:
-      'Création d’identités visuelles, de supports de communication et de documents graphiques adaptés aux besoins des organisations.',
+      'Création d’identités visuelles, de supports de communication et de documents graphiques.',
   },
 ];

@@ -36,7 +36,7 @@ export const PORTFOLIO_EXPERIENCES: readonly PortfolioExperience[] = [
     organization: 'Initiative créative personnelle',
     period: null,
     description:
-      'Conception de solutions digitales, d’identités visuelles et de supports de communication pour différents projets.',
+      'Création de sites web, d’identités visuelles et de supports de communication pour différents projets.',
   },
 ];
 

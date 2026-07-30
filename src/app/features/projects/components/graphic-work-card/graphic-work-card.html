@@ -1,0 +1,101 @@
+<article class="graphic-work-card">
+  <div class="graphic-work-card__media">
+    <img
+      [src]="work().coverImage.src"
+      [alt]="work().coverImage.alt"
+      [width]="work().coverImage.width"
+      [height]="work().coverImage.height"
+      loading="lazy"
+      decoding="async"
+    />
+  </div>
+
+  <div class="graphic-work-card__content">
+    <p class="graphic-work-card__category">{{ work().category }}</p>
+    <h3>{{ work().title }}</h3>
+    <p class="graphic-work-card__description">{{ work().shortDescription }}</p>
+
+    @if (work().client || work().year || work().role || work().tools?.length) {
+      <dl class="graphic-work-card__details">
+        @if (work().client) {
+          <div>
+            <dt>Client</dt>
+            <dd>{{ work().client }}</dd>
+          </div>
+        }
+        @if (work().year) {
+          <div>
+            <dt>Année</dt>
+            <dd>{{ work().year }}</dd>
+          </div>
+        }
+        @if (work().role) {
+          <div>
+            <dt>Rôle</dt>
+            <dd>{{ work().role }}</dd>
+          </div>
+        }
+        @if (work().tools?.length) {
+          <div>
+            <dt>Outils</dt>
+            <dd>{{ work().tools?.join(', ') }}</dd>
+          </div>
+        }
+      </dl>
+    }
+
+    <button
+      class="graphic-work-card__action"
+      type="button"
+      [attr.aria-haspopup]="'dialog'"
+      (click)="openDialog($event)"
+    >
+      Voir le visuel
+      <svg aria-hidden="true" viewBox="0 0 24 24">
+        <path d="M5 12h14M14 7l5 5-5 5" />
+      </svg>
+    </button>
+  </div>
+
+  <dialog
+    #dialog
+    class="graphic-dialog"
+    [attr.aria-labelledby]="'graphic-dialog-title-' + work().id"
+    [attr.aria-describedby]="'graphic-dialog-description-' + work().id"
+    (cancel)="onDialogCancel($event)"
+    (click)="onDialogClick($event)"
+  >
+    @if (dialogOpen()) {
+      <div class="graphic-dialog__header">
+        <div>
+          <p>{{ work().category }}</p>
+          <h2 [id]="'graphic-dialog-title-' + work().id">{{ work().title }}</h2>
+        </div>
+
+        <button
+          #closeButton
+          class="graphic-dialog__close"
+          type="button"
+          [attr.aria-label]="'Fermer le visuel ' + work().title"
+          (click)="closeDialog()"
+        >
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M6 6 18 18M18 6 6 18" />
+          </svg>
+        </button>
+      </div>
+
+      <p class="graphic-dialog__description" [id]="'graphic-dialog-description-' + work().id">
+        {{ work().shortDescription }}
+      </p>
+
+      <img
+        [src]="work().coverImage.src"
+        [alt]="work().coverImage.alt"
+        [width]="work().coverImage.width"
+        [height]="work().coverImage.height"
+        decoding="async"
+      />
+    }
+  </dialog>
+</article>

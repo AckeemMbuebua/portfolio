@@ -20,6 +20,12 @@ describe('ProjectsPage', () => {
     expect(compiled.querySelector('.project-filters')).toBeNull();
     expect(compiled.textContent).not.toContain('projets documentés');
     expect(compiled.textContent).not.toContain('Système de recensement');
+    expect(compiled.querySelectorAll('.projects-anchor-navigation a')).toHaveLength(3);
+    expect(
+      [...compiled.querySelectorAll<HTMLAnchorElement>('.projects-anchor-navigation a')].map(
+        (link) => link.hash,
+      ),
+    ).toEqual(['#developpement', '#graphisme', '#missions-appui']);
   });
 
   it('should render the two Ukamili missions separately without broken external links', () => {
@@ -35,7 +41,8 @@ describe('ProjectsPage', () => {
     expect(compiled.querySelectorAll('.support-media img')).toHaveLength(2);
     expect(compiled.querySelectorAll('.support-media img[loading="lazy"]')).toHaveLength(2);
     expect(compiled.querySelector('.support-grid a')).toBeNull();
-    expect(compiled.querySelectorAll('.support-url-pending')).toHaveLength(2);
+    expect(compiled.textContent).not.toContain('URL publique à fournir');
+    expect(compiled.textContent).not.toContain('URL_UKAMILI');
   });
 
   it('should render the four graphic works with one lazy-loaded image each', () => {
@@ -43,7 +50,7 @@ describe('ProjectsPage', () => {
     fixture.detectChanges();
 
     const compiled = fixture.nativeElement as HTMLElement;
-    const cards = [...compiled.querySelectorAll<HTMLElement>('.graphic-card')];
+    const cards = [...compiled.querySelectorAll<HTMLElement>('app-graphic-work-card')];
 
     expect(cards).toHaveLength(4);
     expect(cards.map((card) => card.querySelector('h3')?.textContent?.trim())).toEqual([
@@ -52,8 +59,24 @@ describe('ProjectsPage', () => {
       'Arice Fashion',
       'GoTaxi',
     ]);
-    expect(compiled.querySelectorAll('.graphic-media img')).toHaveLength(4);
-    expect(compiled.querySelectorAll('.graphic-media img[loading="lazy"]')).toHaveLength(4);
+    expect(compiled.querySelectorAll('.graphic-work-card__media img')).toHaveLength(4);
+    expect(compiled.querySelectorAll('.graphic-work-card__media img[loading="lazy"]')).toHaveLength(
+      4,
+    );
+    expect(compiled.querySelectorAll('.graphic-work-card__action')).toHaveLength(4);
+  });
+
+  it('should place graphic design before support missions', () => {
+    const fixture = TestBed.createComponent(ProjectsPage);
+    fixture.detectChanges();
+
+    const compiled = fixture.nativeElement as HTMLElement;
+    const graphicSection = compiled.querySelector('#graphisme')!;
+    const supportSection = compiled.querySelector('#missions-appui')!;
+
+    expect(
+      graphicSection.compareDocumentPosition(supportSection) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
   });
 
   it('should render a secure external action when a mission has a public URL', () => {

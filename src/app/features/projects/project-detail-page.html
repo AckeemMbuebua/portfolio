@@ -3,7 +3,7 @@
     <header class="project-hero">
       <div class="site-container project-hero-inner">
         <nav class="breadcrumb" aria-label="Fil d’Ariane">
-          <a routerLink="/projets">Projets</a>
+          <a routerLink="/projets">Réalisations</a>
           <span aria-hidden="true">/</span>
           <span aria-current="page">{{ project.title }}</span>
         </nav>
@@ -134,7 +134,7 @@
         }
       </div>
 
-      <a class="back-to-projects" routerLink="/projets">Tous les projets</a>
+      <a class="back-to-projects" routerLink="/projets">Toutes les réalisations</a>
 
       <div class="pagination-side pagination-side--next">
         @if (nextProject(); as next) {
@@ -151,7 +151,7 @@
     <div class="site-container">
       <p>Projet introuvable</p>
       <h1 id="project-not-found-title">Cette étude de cas n’est pas disponible.</h1>
-      <a routerLink="/projets">Retourner aux projets</a>
+      <a routerLink="/projets">Retourner aux réalisations</a>
     </div>
   </section>
 }

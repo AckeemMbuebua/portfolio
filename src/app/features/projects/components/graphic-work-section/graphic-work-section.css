@@ -3,6 +3,7 @@
 }
 
 .graphic-section {
+  scroll-margin-top: calc(var(--header-height) + 1rem);
   margin-top: clamp(5rem, 10vw, 8rem);
   padding-top: clamp(3rem, 7vw, 5rem);
   border-top: 1px solid var(--color-border);
@@ -13,8 +14,7 @@
   gap: 1.5rem;
 }
 
-.graphic-heading > div > p,
-.graphic-meta p {
+.graphic-heading > div > p {
   color: var(--color-primary);
   font-size: 0.6875rem;
   font-weight: 650;
@@ -42,55 +42,6 @@ h2 {
   margin-top: clamp(2.5rem, 5vw, 4rem);
 }
 
-.graphic-card {
-  min-width: 0;
-}
-
-.graphic-media {
-  display: grid;
-  overflow: hidden;
-  aspect-ratio: 4 / 5;
-  place-items: center;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-card);
-  background: #e9eaec;
-}
-
-.graphic-media img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-
-.graphic-meta {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-top: 1rem;
-}
-
-.graphic-meta span {
-  color: var(--color-muted);
-  font-size: 0.6875rem;
-  letter-spacing: 0.1em;
-}
-
-h3 {
-  margin-top: 0.5rem;
-  font-size: clamp(1.5rem, 2.25vw, 1.875rem);
-  font-weight: 550;
-  letter-spacing: -0.045em;
-}
-
-.graphic-description {
-  max-width: 34rem;
-  margin-top: 0.65rem;
-  color: var(--color-muted);
-  font-size: 0.875rem;
-  line-height: 1.65;
-}
-
 @media (min-width: 48rem) {
   .graphic-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -101,17 +52,5 @@ h3 {
   .graphic-heading {
     grid-template-columns: minmax(0, 1.35fr) minmax(20rem, 0.65fr);
     align-items: end;
-  }
-
-  .graphic-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-
-  .graphic-meta p {
-    font-size: 0.625rem;
-  }
-
-  .graphic-description {
-    font-size: 0.8125rem;
   }
 }

@@ -13,8 +13,4 @@ import { GraphicWorkSection } from './components/graphic-work-section/graphic-wo
 export class ProjectsPage {
   protected readonly projects = PORTFOLIO_PROJECTS;
   protected readonly supportMissions = SUPPORT_MISSIONS;
-
-  protected hasPublicUrl(url: string): boolean {
-    return /^https?:\/\/\S+$/i.test(url);
-  }
 }

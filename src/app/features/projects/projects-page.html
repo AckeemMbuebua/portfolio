@@ -3,32 +3,42 @@
     <div class="site-container projects-hero-inner">
       <p class="projects-kicker">
         <span aria-hidden="true">01</span>
-        Portfolio de projets
+        Portfolio de réalisations
       </p>
 
       <div class="projects-introduction">
-        <h1 id="projects-page-title">Des projets ciblés, des contributions clairement définies.</h1>
+        <h1 id="projects-page-title">
+          Des projets numériques et graphiques, avec des rôles clairement définis.
+        </h1>
 
         <p>
-          Une sélection de projets principaux et de missions d’appui en développement front-end,
-          UI/UX, amélioration d’interfaces existantes et création graphique.
+          Cette sélection regroupe mes projets principaux, mes contributions en appui et mes travaux
+          de design graphique.
         </p>
       </div>
+
+      <nav class="projects-anchor-navigation" aria-label="Accès aux catégories de réalisations">
+        <a href="#developpement">Développement</a>
+        <a href="#graphisme">Design graphique</a>
+        <a href="#missions-appui">Missions d’appui</a>
+      </nav>
     </div>
   </header>
 
   <div class="projects-catalogue">
     <div class="site-container section-spacing">
-      <section aria-labelledby="main-projects-title">
+      <section id="developpement" class="catalogue-section" aria-labelledby="main-projects-title">
         <div class="catalogue-heading">
-          <p>Une sélection resserrée</p>
-          <h2 id="main-projects-title">Projets principaux</h2>
+          <p>Projets principaux</p>
+          <h2 id="main-projects-title">Développement &amp; interfaces</h2>
         </div>
 
         <app-project-grid [projects]="projects" />
       </section>
 
-      <section class="support-section" aria-labelledby="support-missions-title">
+      <app-graphic-work-section />
+
+      <section id="missions-appui" class="support-section" aria-labelledby="support-missions-title">
         <div class="support-heading">
           <div>
             <p>Missions ciblées</p>
@@ -72,8 +82,8 @@
                 }
               </ul>
 
-              <div class="support-footer">
-                @if (hasPublicUrl(mission.liveUrl)) {
+              @if (mission.liveUrl) {
+                <div class="support-footer">
                   <a
                     class="support-link"
                     [href]="mission.liveUrl"
@@ -83,16 +93,12 @@
                   >
                     Voir le site
                   </a>
-                } @else {
-                  <p class="support-url-pending">URL publique à fournir</p>
-                }
-              </div>
+                </div>
+              }
             </article>
           }
         </div>
       </section>
-
-      <app-graphic-work-section />
     </div>
   </div>
 </div>

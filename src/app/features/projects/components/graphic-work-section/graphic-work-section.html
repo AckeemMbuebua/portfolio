@@ -1,37 +1,19 @@
-<section class="graphic-section" aria-labelledby="graphic-work-title">
+<section id="graphisme" class="graphic-section" aria-labelledby="graphic-work-title">
   <div class="graphic-heading">
     <div>
-      <p>Identités & supports</p>
-      <h2 id="graphic-work-title">Sélection graphique</h2>
+      <p>Identités &amp; supports</p>
+      <h2 id="graphic-work-title">Design graphique</h2>
     </div>
 
     <p>
-      Une sélection courte de créations visuelles pensées pour construire une identité claire et la
-      décliner sur des supports concrets.
+      Quatre créations visuelles présentées dans leur intégralité, de l’identité de marque aux
+      supports de communication.
     </p>
   </div>
 
   <div class="graphic-grid">
-    @for (work of works; track work.id; let index = $index) {
-      <article class="graphic-card">
-        <div class="graphic-media">
-          <img
-            [src]="work.coverImage"
-            [alt]="work.coverImageAlt"
-            [width]="work.imageWidth"
-            [height]="work.imageHeight"
-            loading="lazy"
-            decoding="async"
-          />
-        </div>
-
-        <div class="graphic-meta">
-          <p>{{ work.type }}</p>
-          <span aria-hidden="true">0{{ index + 1 }}</span>
-        </div>
-        <h3>{{ work.title }}</h3>
-        <p class="graphic-description">{{ work.description }}</p>
-      </article>
+    @for (work of works(); track work.id) {
+      <app-graphic-work-card [work]="work" />
     }
   </div>
 </section>

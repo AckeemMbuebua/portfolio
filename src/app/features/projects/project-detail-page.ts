@@ -40,12 +40,18 @@ export class ProjectDetailPage {
   });
   private readonly seo = inject(SeoService);
 
+  private readonly seoTitles: Readonly<Record<string, string>> = {
+    cinolu: 'cinolu.org — Projet front-end | Ackeem Mbuebua',
+    'groupe-afrimmo': 'Groupe Afrimmo — Projet web | Ackeem Mbuebua',
+    infoquiz: 'InfoQuiz — Application académique | Ackeem Mbuebua',
+  };
+
   constructor() {
     effect(() => {
       const project = this.project();
       this.seo.setPageMetadata({
         title: project
-          ? `${project.title} — Étude de cas d’Ackeem Mbuebua`
+          ? (this.seoTitles[project.slug] ?? `${project.title} | Ackeem Mbuebua`)
           : 'Projet introuvable — Ackeem Mbuebua',
         description: project
           ? project.shortDescription

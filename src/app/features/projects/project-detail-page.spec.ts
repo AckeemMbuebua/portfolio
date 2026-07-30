@@ -51,6 +51,18 @@ describe('ProjectDetailPage', () => {
     expect(link.getAttribute('rel')).toBe('noopener noreferrer');
   });
 
+  it('should render the four verified InfoQuiz gallery views', () => {
+    const fixture = TestBed.createComponent(ProjectDetailPage);
+    fixture.componentRef.setInput('slug', 'infoquiz');
+    fixture.detectChanges();
+
+    const compiled = fixture.nativeElement as HTMLElement;
+    expect(compiled.querySelectorAll('.project-gallery figure')).toHaveLength(4);
+    expect(compiled.querySelectorAll('.project-gallery img[loading="lazy"]')).toHaveLength(4);
+    expect(compiled.textContent).toContain('Tableau de bord administrateur');
+    expect(compiled.textContent).toContain('Tableau de bord étudiant');
+  });
+
   it.each(['ukamili-digipulse', 'ukamili-deal-room', 'recensement'])(
     'should not create a detail page for %s',
     (slug) => {

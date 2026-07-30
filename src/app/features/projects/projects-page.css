@@ -49,6 +49,30 @@ app-project-grid {
   padding-block: clamp(4.5rem, 10vw, 8rem) clamp(3rem, 7vw, 5rem);
 }
 
+.projects-anchor-navigation {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.projects-anchor-navigation a {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  padding-inline: 1rem;
+  border: 1px solid rgb(255 255 255 / 0.2);
+  border-radius: 999px;
+  color: rgb(255 255 255 / 0.82);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.projects-anchor-navigation a:hover {
+  border-color: rgb(255 255 255 / 0.5);
+  color: var(--color-surface);
+}
+
 .projects-kicker {
   display: flex;
   align-items: center;
@@ -96,6 +120,11 @@ h1 {
 
 .projects-catalogue {
   min-height: 50vh;
+}
+
+.catalogue-section,
+.support-section {
+  scroll-margin-top: calc(var(--header-height) + 1rem);
 }
 
 .catalogue-heading > p,
@@ -240,14 +269,6 @@ h2 {
 .support-link:focus-visible {
   outline: 3px solid color-mix(in srgb, var(--color-primary) 40%, transparent);
   outline-offset: 3px;
-}
-
-.support-url-pending {
-  color: var(--color-muted);
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
 }
 
 @media (min-width: 48rem) {

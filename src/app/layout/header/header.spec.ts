@@ -22,7 +22,9 @@ describe('Header', () => {
     expect(compiled.querySelector('.brand-name')?.textContent).toContain('Ackeem Mbuebua');
     expect(compiled.querySelectorAll('.desktop-navigation a')).toHaveLength(4);
     expect(compiled.textContent).toContain('Réalisations');
-    expect(compiled.querySelector('.contact-link')).toBeNull();
+    const contactLink = compiled.querySelector<HTMLAnchorElement>('.contact-link');
+    expect(contactLink).toBeTruthy();
+    expect(contactLink?.textContent).toContain('Me contacter');
   });
 
   it('should mark only the matching section as active', async () => {

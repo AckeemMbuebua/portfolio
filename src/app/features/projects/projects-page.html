@@ -1,0 +1,98 @@
+<div class="projects-page">
+  <header class="projects-hero" aria-labelledby="projects-page-title">
+    <div class="site-container projects-hero-inner">
+      <p class="projects-kicker">
+        <span aria-hidden="true">01</span>
+        Portfolio de projets
+      </p>
+
+      <div class="projects-introduction">
+        <h1 id="projects-page-title">Des projets ciblés, des contributions clairement définies.</h1>
+
+        <p>
+          Une sélection de projets principaux et de missions d’appui en développement front-end,
+          UI/UX, amélioration d’interfaces existantes et création graphique.
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <div class="projects-catalogue">
+    <div class="site-container section-spacing">
+      <section aria-labelledby="main-projects-title">
+        <div class="catalogue-heading">
+          <p>Une sélection resserrée</p>
+          <h2 id="main-projects-title">Projets principaux</h2>
+        </div>
+
+        <app-project-grid [projects]="projects" />
+      </section>
+
+      <section class="support-section" aria-labelledby="support-missions-title">
+        <div class="support-heading">
+          <div>
+            <p>Missions ciblées</p>
+            <h2 id="support-missions-title">Missions d’appui</h2>
+          </div>
+
+          <p>
+            Des interventions ponctuelles sur des produits existants, sans responsabilité de
+            développement intégral.
+          </p>
+        </div>
+
+        <div class="support-grid">
+          @for (mission of supportMissions; track mission.id) {
+            <article class="support-card">
+              <div class="support-media">
+                <img
+                  [src]="mission.coverImage"
+                  [alt]="mission.coverImageAlt"
+                  width="1600"
+                  height="1000"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+
+              <p class="support-type">{{ mission.type }}</p>
+              <h3>{{ mission.title }}</h3>
+              <p class="support-description">{{ mission.description }}</p>
+              <p class="support-role"><span>Rôle</span>{{ mission.role }}</p>
+
+              <div class="support-technologies" aria-label="Technologies utilisées">
+                @for (technology of mission.technologies; track technology) {
+                  <app-technology-badge [label]="technology" />
+                }
+              </div>
+
+              <ul aria-label="Contributions principales">
+                @for (contribution of mission.contributions; track contribution) {
+                  <li>{{ contribution }}</li>
+                }
+              </ul>
+
+              <div class="support-footer">
+                @if (hasPublicUrl(mission.liveUrl)) {
+                  <a
+                    class="support-link"
+                    [href]="mission.liveUrl"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    [attr.aria-label]="'Voir le site ' + mission.title + ' dans un nouvel onglet'"
+                  >
+                    Voir le site
+                  </a>
+                } @else {
+                  <p class="support-url-pending">URL publique à fournir</p>
+                }
+              </div>
+            </article>
+          }
+        </div>
+      </section>
+
+      <app-graphic-work-section />
+    </div>
+  </div>
+</div>

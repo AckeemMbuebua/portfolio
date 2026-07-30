@@ -1,0 +1,269 @@
+:host {
+  display: block;
+}
+
+.projects-page {
+  background: var(--color-background);
+}
+
+app-project-grid {
+  --project-grid-columns: 2;
+}
+
+.projects-hero {
+  position: relative;
+  overflow: hidden;
+  background: var(--color-foreground);
+  color: var(--color-surface);
+}
+
+.projects-hero::before,
+.projects-hero::after {
+  position: absolute;
+  border-radius: 50%;
+  content: '';
+  pointer-events: none;
+}
+
+.projects-hero::before {
+  top: -16rem;
+  right: -10rem;
+  width: 34rem;
+  height: 34rem;
+  background: radial-gradient(circle, rgb(14 165 233 / 0.18), transparent 68%);
+}
+
+.projects-hero::after {
+  bottom: -14rem;
+  left: 12%;
+  width: 28rem;
+  height: 28rem;
+  background: radial-gradient(circle, rgb(245 158 11 / 0.1), transparent 70%);
+}
+
+.projects-hero-inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: clamp(3rem, 7vw, 6rem);
+  padding-block: clamp(4.5rem, 10vw, 8rem) clamp(3rem, 7vw, 5rem);
+}
+
+.projects-kicker {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: rgb(255 255 255 / 0.7);
+  font-size: 0.6875rem;
+  font-weight: 650;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.projects-kicker span {
+  display: inline-grid;
+  width: 1.75rem;
+  height: 1.75rem;
+  place-items: center;
+  border: 1px solid rgb(255 255 255 / 0.18);
+  border-radius: 50%;
+  font-size: 0.5625rem;
+}
+
+.projects-introduction {
+  display: grid;
+  gap: 2rem;
+}
+
+h1 {
+  max-width: 14ch;
+  font-size: clamp(3rem, 8.2vw, 7.5rem);
+  font-weight: 450;
+  letter-spacing: -0.06em;
+  line-height: 0.92;
+}
+
+.projects-introduction > p,
+.support-heading > p {
+  max-width: 38rem;
+  line-height: 1.7;
+}
+
+.projects-introduction > p {
+  color: rgb(255 255 255 / 0.64);
+  font-size: clamp(1rem, 1.7vw, 1.2rem);
+}
+
+.projects-catalogue {
+  min-height: 50vh;
+}
+
+.catalogue-heading > p,
+.support-heading > div > p,
+.support-type {
+  color: var(--color-primary);
+  font-size: 0.6875rem;
+  font-weight: 650;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+h2 {
+  margin-top: 0.75rem;
+  font-size: clamp(2.5rem, 5vw, 4.75rem);
+  font-weight: 500;
+  letter-spacing: -0.055em;
+  line-height: 1;
+}
+
+.catalogue-heading + app-project-grid {
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+}
+
+.support-section {
+  margin-top: clamp(5rem, 10vw, 8rem);
+  padding-top: clamp(3rem, 7vw, 5rem);
+  border-top: 1px solid var(--color-border);
+}
+
+.support-heading {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.support-heading > p {
+  color: var(--color-muted);
+}
+
+.support-grid {
+  display: grid;
+  gap: 1rem;
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+}
+
+.support-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  padding: clamp(1.5rem, 3vw, 2rem);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-soft);
+}
+
+.support-media {
+  overflow: hidden;
+  margin-bottom: 1.5rem;
+  border: 1px solid var(--color-border);
+  border-radius: calc(var(--radius-card) * 0.7);
+  background: var(--color-background);
+}
+
+.support-media img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.support-card h3 {
+  margin-top: 0.75rem;
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: 550;
+  letter-spacing: -0.045em;
+}
+
+.support-description {
+  margin-top: 1rem;
+  color: var(--color-muted);
+  line-height: 1.65;
+}
+
+.support-role {
+  display: grid;
+  gap: 0.35rem;
+  margin-top: 1.25rem;
+  font-size: 0.875rem;
+  font-weight: 550;
+}
+
+.support-role span {
+  color: var(--color-muted);
+  font-size: 0.625rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.support-technologies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 1.25rem;
+}
+
+.support-card ul {
+  display: grid;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  border-top: 1px solid var(--color-border);
+  list-style: none;
+}
+
+.support-card li {
+  padding-block: 0.75rem;
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-muted);
+  font-size: 0.8125rem;
+  line-height: 1.45;
+}
+
+.support-footer {
+  margin-top: auto;
+  padding-top: 1.5rem;
+}
+
+.support-link {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  padding-inline: 1rem;
+  border-radius: var(--radius-control);
+  background: var(--color-foreground);
+  color: var(--color-surface);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.support-link:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--color-primary) 40%, transparent);
+  outline-offset: 3px;
+}
+
+.support-url-pending {
+  color: var(--color-muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+@media (min-width: 48rem) {
+  .support-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64rem) {
+  .projects-introduction,
+  .support-heading {
+    grid-template-columns: minmax(0, 1.35fr) minmax(20rem, 0.65fr);
+    align-items: end;
+  }
+
+  .projects-introduction > p {
+    padding-bottom: 0.5rem;
+  }
+}

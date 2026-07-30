@@ -1,0 +1,37 @@
+<article class="project-card">
+  <div class="project-media">
+    <img
+      [src]="project().coverImage"
+      [alt]="project().coverImageAlt"
+      width="1600"
+      height="1000"
+      loading="lazy"
+      decoding="async"
+    />
+  </div>
+
+  <div class="project-content">
+    <p class="project-category">{{ categoryLabel() }}</p>
+    <h3>{{ project().title }}</h3>
+    <p class="project-description">{{ project().shortDescription }}</p>
+
+    <div class="technology-list" aria-label="Technologies principales">
+      @for (technology of visibleTechnologies(); track technology) {
+        <app-technology-badge [label]="technology" />
+      }
+    </div>
+
+    <div class="project-footer">
+      <a
+        class="case-study-link"
+        [routerLink]="['/projets', project().slug]"
+        [attr.aria-label]="'Consulter l’étude de cas ' + project().title"
+      >
+        Voir le projet
+        <svg aria-hidden="true" viewBox="0 0 24 24">
+          <path d="M5 12h14M14 7l5 5-5 5" />
+        </svg>
+      </a>
+    </div>
+  </div>
+</article>

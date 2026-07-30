@@ -1,0 +1,157 @@
+@if (project(); as project) {
+  <article class="project-detail">
+    <header class="project-hero">
+      <div class="site-container project-hero-inner">
+        <nav class="breadcrumb" aria-label="Fil d’Ariane">
+          <a routerLink="/projets">Projets</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">{{ project.title }}</span>
+        </nav>
+
+        <div class="project-heading">
+          <p class="project-kicker">{{ categoryLabel() }}</p>
+          <h1>{{ project.title }}</h1>
+
+          @if (project.liveUrl) {
+            <a
+              class="project-live-link"
+              [href]="project.liveUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+              [attr.aria-label]="'Voir le site ' + project.title + ' dans un nouvel onglet'"
+            >
+              Voir le site
+            </a>
+          }
+        </div>
+      </div>
+    </header>
+
+    <div class="site-container project-cover">
+      <img
+        [src]="project.coverImage"
+        [alt]="project.coverImageAlt"
+        width="1600"
+        height="1000"
+        loading="eager"
+        decoding="async"
+        fetchpriority="high"
+      />
+    </div>
+
+    <div class="site-container case-study">
+      <section class="case-study-section" aria-labelledby="project-presentation-title">
+        <div class="section-label">
+          <span aria-hidden="true">01</span>
+          <h2 id="project-presentation-title">Présentation</h2>
+        </div>
+
+        <div class="section-content section-content--lead">
+          <p>{{ project.shortDescription }}</p>
+        </div>
+      </section>
+
+      <section class="case-study-section" aria-labelledby="project-role-title">
+        <div class="section-label">
+          <span aria-hidden="true">02</span>
+          <h2 id="project-role-title">Mon rôle</h2>
+        </div>
+
+        <div class="section-content">
+          <p class="role-introduction">{{ project.role }}</p>
+        </div>
+      </section>
+
+      <section class="case-study-section" aria-labelledby="project-contributions-title">
+        <div class="section-label">
+          <span aria-hidden="true">03</span>
+          <h2 id="project-contributions-title">Principales contributions</h2>
+        </div>
+
+        <div class="section-content">
+          <ol class="contribution-list">
+            @for (contribution of project.contributions; track contribution; let index = $index) {
+              <li>
+                <span aria-hidden="true">{{ formatIndex(index) }}</span>
+                <p>{{ contribution }}</p>
+              </li>
+            }
+          </ol>
+        </div>
+      </section>
+
+      <section class="case-study-section" aria-labelledby="project-technologies-title">
+        <div class="section-label">
+          <span aria-hidden="true">04</span>
+          <h2 id="project-technologies-title">Technologies</h2>
+        </div>
+
+        <div class="section-content technology-list" aria-label="Technologies utilisées">
+          @for (technology of project.technologies; track technology) {
+            <app-technology-badge [label]="technology" />
+          }
+        </div>
+      </section>
+
+      @if (project.gallery.length > 0) {
+        <section
+          class="case-study-section case-study-section--stacked"
+          aria-labelledby="project-gallery-title"
+        >
+          <div class="section-label">
+            <span aria-hidden="true">05</span>
+            <h2 id="project-gallery-title">Captures</h2>
+          </div>
+
+          <div class="project-gallery">
+            @for (image of project.gallery; track image.src) {
+              <figure>
+                <img
+                  [src]="image.src"
+                  [alt]="image.alt"
+                  [width]="image.width ?? 1600"
+                  [height]="image.height ?? 1000"
+                  loading="lazy"
+                  decoding="async"
+                />
+                @if (image.caption) {
+                  <figcaption>{{ image.caption }}</figcaption>
+                }
+              </figure>
+            }
+          </div>
+        </section>
+      }
+    </div>
+
+    <nav class="site-container project-pagination" aria-label="Navigation entre les projets">
+      <div class="pagination-side pagination-side--previous">
+        @if (previousProject(); as previous) {
+          <a [routerLink]="['/projets', previous.slug]">
+            <span>Projet précédent</span>
+            <strong>{{ previous.title }}</strong>
+          </a>
+        }
+      </div>
+
+      <a class="back-to-projects" routerLink="/projets">Tous les projets</a>
+
+      <div class="pagination-side pagination-side--next">
+        @if (nextProject(); as next) {
+          <a [routerLink]="['/projets', next.slug]">
+            <span>Projet suivant</span>
+            <strong>{{ next.title }}</strong>
+          </a>
+        }
+      </div>
+    </nav>
+  </article>
+} @else {
+  <section class="project-not-found" aria-labelledby="project-not-found-title">
+    <div class="site-container">
+      <p>Projet introuvable</p>
+      <h1 id="project-not-found-title">Cette étude de cas n’est pas disponible.</h1>
+      <a routerLink="/projets">Retourner aux projets</a>
+    </div>
+  </section>
+}

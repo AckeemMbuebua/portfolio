@@ -9,8 +9,8 @@ import { SectionTitle } from '../../../../shared/components/section-title/sectio
 })
 export class AboutSection {
   protected readonly profileHighlights = [
-    'Basé à Lubumbashi, RDC',
     'Développeur front-end chez CINOLU',
-    'Disponible pour des collaborations',
+    'Design graphique et identité visuelle',
+    'Basé à Lubumbashi, RDC',
   ] as const;
 }

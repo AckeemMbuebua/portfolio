@@ -13,8 +13,9 @@ describe('Footer', () => {
     fixture.detectChanges();
 
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelectorAll('nav a')).toHaveLength(5);
-    expect(compiled.textContent).toContain('Développeur Front-end & UI/UX Designer');
+    expect(compiled.querySelectorAll('nav a')).toHaveLength(4);
+    expect(compiled.textContent).toContain('Développeur Front-end & Designer graphique');
+    expect(compiled.textContent).toContain('UI/UX · Identité visuelle · Interfaces web');
     expect(compiled.textContent).not.toContain('Product Builder');
     expect(compiled.textContent).toContain(String(new Date().getFullYear()));
   });

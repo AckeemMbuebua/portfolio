@@ -3,17 +3,33 @@
     <div class="section-heading">
       <app-section-title
         headingId="selected-projects-title"
-        eyebrow="Projets sélectionnés"
+        eyebrow="Réalisations sélectionnées"
         index="03"
-        title="Des produits pensés pour des usages concrets."
+        title="Du code à l’identité visuelle."
       />
 
-      <p>
-        Trois réalisations qui présentent mon travail en développement front-end, amélioration
-        d’interfaces et conception d’expériences numériques.
-      </p>
+      <p>Une sélection de projets numériques et graphiques représentatifs de mon travail.</p>
     </div>
 
-    <app-project-grid [projects]="projects" />
+    <div class="selected-group" aria-labelledby="selected-development-title">
+      <h3 id="selected-development-title">Développement &amp; interfaces</h3>
+      <app-project-grid [projects]="projects" />
+    </div>
+
+    <div class="selected-group" aria-labelledby="selected-graphic-title">
+      <h3 id="selected-graphic-title">Design graphique</h3>
+      <div class="selected-graphic-grid">
+        @for (work of graphicWorks; track work.id) {
+          <app-graphic-work-card [work]="work" />
+        }
+      </div>
+    </div>
+
+    <a class="all-works-link" routerLink="/projets">
+      Voir toutes mes réalisations
+      <svg aria-hidden="true" viewBox="0 0 24 24">
+        <path d="M5 12h14M14 7l5 5-5 5" />
+      </svg>
+    </a>
   </div>
 </section>

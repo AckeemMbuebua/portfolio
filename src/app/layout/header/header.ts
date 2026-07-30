@@ -2,6 +2,7 @@ import { DOCUMENT } from '@angular/common';
 import { Component, HostListener, Renderer2, effect, inject, signal } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { MAIN_NAVIGATION } from '../../core/constants/navigation.constants';
+import { HAS_CONFIGURED_CONTACT } from '../../data/contact.data';
 import { MobileNavigation } from '../mobile-navigation/mobile-navigation';
 
 @Component({
@@ -12,6 +13,7 @@ import { MobileNavigation } from '../mobile-navigation/mobile-navigation';
 })
 export class Header {
   protected readonly navigationItems = MAIN_NAVIGATION;
+  protected readonly hasConfiguredContact = HAS_CONFIGURED_CONTACT;
   protected readonly isScrolled = signal(false);
   protected readonly isMobileNavigationOpen = signal(false);
 

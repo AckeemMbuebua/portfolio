@@ -20,7 +20,9 @@ describe('Header', () => {
 
     const compiled = fixture.nativeElement as HTMLElement;
     expect(compiled.querySelector('.brand-name')?.textContent).toContain('Ackeem Mbuebua');
-    expect(compiled.querySelectorAll('.desktop-navigation a')).toHaveLength(5);
+    expect(compiled.querySelectorAll('.desktop-navigation a')).toHaveLength(4);
+    expect(compiled.textContent).toContain('Réalisations');
+    expect(compiled.querySelector('.contact-link')).toBeNull();
   });
 
   it('should mark only the matching section as active', async () => {

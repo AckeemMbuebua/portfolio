@@ -10,8 +10,8 @@ describe('ServicesSection', () => {
 
     const compiled = fixture.nativeElement as HTMLElement;
     expect(compiled.querySelectorAll('.service-card')).toHaveLength(3);
-    expect(compiled.textContent).toContain('UI/UX et optimisation');
-    expect(compiled.textContent).toContain('Design graphique');
+    expect(compiled.textContent).toContain('UI/UX et optimisation d’interfaces');
+    expect(compiled.textContent).toContain('Design graphique et identité visuelle');
     expect(compiled.textContent).not.toContain('Développement mobile');
     expect(compiled.querySelector('.service-card ul')).toBeNull();
   });

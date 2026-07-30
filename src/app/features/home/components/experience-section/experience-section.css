@@ -95,6 +95,53 @@
   line-height: 1.7;
 }
 
+.education {
+  margin-top: clamp(3.5rem, 7vw, 6rem);
+  padding-top: clamp(2rem, 5vw, 3.5rem);
+  border-top: 1px solid var(--color-border);
+}
+
+.education-label {
+  color: var(--color-primary);
+  font-size: 0.75rem;
+  font-weight: 650;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.education article {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+  padding: clamp(1.5rem, 3vw, 2rem);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+}
+
+.education article > div > p:first-child {
+  color: var(--color-primary);
+  font-size: 0.75rem;
+  font-weight: 650;
+}
+
+.education h3 {
+  margin-top: 0.65rem;
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: 550;
+}
+
+.education-organization {
+  margin-top: 0.65rem;
+  font-weight: 600;
+}
+
+.education-description {
+  max-width: 38rem;
+  color: var(--color-muted);
+  line-height: 1.7;
+}
+
 @media (min-width: 64rem) {
   .experience-heading {
     grid-template-columns: minmax(0, 1.35fr) minmax(20rem, 0.65fr);
@@ -117,5 +164,10 @@
 
   .timeline-marker {
     left: 0.75rem;
+  }
+
+  .education article {
+    grid-template-columns: minmax(18rem, 0.8fr) minmax(0, 1.2fr);
+    align-items: start;
   }
 }

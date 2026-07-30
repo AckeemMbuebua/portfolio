@@ -20,6 +20,60 @@
   line-height: 1.7;
 }
 
+.selected-group {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: clamp(3rem, 6vw, 5rem);
+}
+
+.selected-group > h3 {
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--color-border);
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  font-weight: 550;
+  letter-spacing: -0.04em;
+}
+
+app-project-grid {
+  --project-grid-columns: 2;
+}
+
+.selected-graphic-grid {
+  display: grid;
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.all-works-link {
+  display: inline-flex;
+  min-height: 3rem;
+  width: fit-content;
+  align-items: center;
+  gap: 0.65rem;
+  margin-top: clamp(3rem, 6vw, 5rem);
+  padding: 0.8rem 1.15rem;
+  border-radius: var(--radius-control);
+  background: var(--color-foreground);
+  color: var(--color-surface);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.all-works-link svg {
+  width: 1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.75;
+}
+
+@media (min-width: 48rem) {
+  .selected-graphic-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media (min-width: 64rem) {
   .section-heading {
     grid-template-columns: minmax(0, 1.35fr) minmax(20rem, 0.65fr);

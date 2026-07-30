@@ -5,13 +5,10 @@
         headingId="experience-title"
         eyebrow="Parcours"
         index="06"
-        title="Des expériences construites au contact de produits réels."
+        title="Un parcours entre interfaces et création visuelle."
       />
 
-      <p>
-        Trois expériences qui retracent mon évolution en développement front-end, UI/UX et design
-        graphique.
-      </p>
+      <p>Des expériences professionnelles complétées par une formation certifiante.</p>
     </div>
 
     <div class="experience-timeline">
@@ -35,5 +32,17 @@
         </article>
       }
     </div>
+
+    <section class="education" aria-labelledby="education-title">
+      <p class="education-label">Formation</p>
+      <article>
+        <div>
+          <p>{{ education.year }}</p>
+          <h3 id="education-title">{{ education.title }}</h3>
+          <p class="education-organization">{{ education.organization }}</p>
+        </div>
+        <p class="education-description">{{ education.description }}</p>
+      </article>
+    </section>
   </div>
 </section>

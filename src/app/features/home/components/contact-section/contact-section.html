@@ -1,16 +1,27 @@
-<section id="contact" class="contact-section" aria-labelledby="contact-title">
-  <div class="site-container section-spacing">
-    <div class="contact-layout">
-      <app-section-title
-        headingId="contact-title"
-        eyebrow="Contact"
-        index="07"
-        title="Construisons quelque chose d’utile ensemble."
-      />
+@if (hasContact()) {
+  <section id="contact" class="contact-section" aria-labelledby="contact-title">
+    <div class="site-container section-spacing">
+      <div class="contact-layout">
+        <app-section-title
+          headingId="contact-title"
+          eyebrow="Contact"
+          index="07"
+          title="Construisons quelque chose d’utile ensemble."
+        />
 
-      <div class="contact-notice">
-        <p>Mes coordonnées professionnelles seront ajoutées prochainement.</p>
+        <div class="contact-links" aria-label="Moyens de contact">
+          @for (link of links(); track link.label) {
+            <a
+              [href]="link.href"
+              [attr.target]="link.external ? '_blank' : null"
+              [attr.rel]="link.external ? 'noopener noreferrer' : null"
+            >
+              <span>{{ link.label }}</span>
+              <strong>{{ link.value }}</strong>
+            </a>
+          }
+        </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
+}

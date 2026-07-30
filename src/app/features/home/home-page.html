@@ -4,4 +4,6 @@
 <app-skills-section appReveal />
 <app-services-section appReveal />
 <app-experience-section appReveal />
-<app-contact-section appReveal />
+@if (hasConfiguredContact) {
+  <app-contact-section appReveal />
+}

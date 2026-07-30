@@ -24,7 +24,9 @@
       }
     </nav>
 
-    <a class="contact-link" routerLink="/" fragment="contact">Me contacter</a>
+    @if (hasConfiguredContact) {
+      <a class="contact-link" routerLink="/" fragment="contact">Me contacter</a>
+    }
 
     <button
       class="menu-toggle"

@@ -14,6 +14,10 @@ describe('ExperienceSection', () => {
     expect(compiled.querySelectorAll('.experience-item')).toHaveLength(3);
     expect(compiled.textContent).toContain('Depuis juillet 2025');
     expect(compiled.textContent).toContain('Avril à juillet 2024');
+    expect(compiled.querySelector('.education')).toBeTruthy();
+    expect(compiled.textContent).toContain('Développeur web & mobile');
+    expect(compiled.textContent).toContain('Kadea');
+    expect(compiled.textContent).toContain('2024');
   });
 
   it('should not invent a period for Smart Concept RDC', () => {

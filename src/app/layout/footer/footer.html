@@ -7,9 +7,22 @@
       </a>
       <p>Développeur Front-end &amp; Designer graphique</p>
       <span>UI/UX · Identité visuelle · Interfaces web</span>
+
+      <nav class="footer-social-links" aria-label="Profils et contact">
+        @for (link of contactLinks; track link.label) {
+          <a
+            [href]="link.href"
+            [attr.target]="link.external ? '_blank' : null"
+            [attr.rel]="link.external ? 'noopener noreferrer' : null"
+            [attr.aria-label]="link.accessibleLabel"
+          >
+            {{ link.label }}
+          </a>
+        }
+      </nav>
     </div>
 
-    <nav aria-label="Navigation du pied de page">
+    <nav class="footer-navigation" aria-label="Navigation du pied de page">
       @for (item of navigationItems; track item.label) {
         <a [routerLink]="item.route" [fragment]="item.fragment">{{ item.label }}</a>
       }

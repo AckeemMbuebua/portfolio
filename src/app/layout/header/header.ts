@@ -2,6 +2,7 @@ import { DOCUMENT } from '@angular/common';
 import { Component, HostListener, Renderer2, effect, inject, signal } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { MAIN_NAVIGATION } from '../../core/constants/navigation.constants';
+import { HAS_CONFIGURED_CONTACT } from '../../data/contact.data';
 import { MobileNavigation } from '../mobile-navigation/mobile-navigation';
 
 @Component({
@@ -12,6 +13,7 @@ import { MobileNavigation } from '../mobile-navigation/mobile-navigation';
 })
 export class Header {
   protected readonly navigationItems = MAIN_NAVIGATION;
+  protected readonly hasContact = HAS_CONFIGURED_CONTACT;
   protected readonly isScrolled = signal(false);
   protected readonly isMobileNavigationOpen = signal(false);
 
@@ -44,6 +46,13 @@ export class Header {
   @HostListener('window:resize')
   protected onWindowResize(): void {
     if (window.innerWidth >= 1024) {
+      this.closeMobileNavigation();
+    }
+  }
+
+  @HostListener('document:keydown.escape')
+  protected onEscapeKey(): void {
+    if (this.isMobileNavigationOpen()) {
       this.closeMobileNavigation();
     }
   }

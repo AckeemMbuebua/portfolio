@@ -11,7 +11,10 @@ import { MobileNavigation } from '../mobile-navigation/mobile-navigation';
   styleUrl: './header.css',
 })
 export class Header {
-  protected readonly navigationItems = MAIN_NAVIGATION;
+  protected readonly desktopNavigationItems = MAIN_NAVIGATION.filter(
+    (item) => item.fragment !== 'contact',
+  );
+  protected readonly mobileNavigationItems = MAIN_NAVIGATION;
   protected readonly isScrolled = signal(false);
   protected readonly isMobileNavigationOpen = signal(false);
 

@@ -6,7 +6,7 @@
     </a>
 
     <nav class="desktop-navigation" aria-label="Navigation principale">
-      @for (item of navigationItems; track item.label) {
+      @for (item of desktopNavigationItems; track item.label) {
         <a
           [routerLink]="item.route"
           [fragment]="item.fragment"
@@ -49,6 +49,6 @@
 
 <app-mobile-navigation
   [open]="isMobileNavigationOpen()"
-  [items]="navigationItems"
+  [items]="mobileNavigationItems"
   (closeRequested)="closeMobileNavigation()"
 />

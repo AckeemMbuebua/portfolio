@@ -1,5 +1,14 @@
 import { DOCUMENT } from '@angular/common';
-import { Component, HostListener, Renderer2, effect, inject, signal } from '@angular/core';
+import {
+  Component,
+  ElementRef,
+  HostListener,
+  Renderer2,
+  ViewChild,
+  effect,
+  inject,
+  signal,
+} from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { MAIN_NAVIGATION } from '../../core/constants/navigation.constants';
 import { MobileNavigation } from '../mobile-navigation/mobile-navigation';
@@ -18,6 +27,8 @@ export class Header {
   protected readonly isScrolled = signal(false);
   protected readonly isMobileNavigationOpen = signal(false);
 
+  @ViewChild('menuToggle') private menuToggle?: ElementRef<HTMLButtonElement>;
+
   private readonly document = inject(DOCUMENT);
   private readonly renderer = inject(Renderer2);
 
@@ -32,7 +43,17 @@ export class Header {
   }
 
   protected toggleMobileNavigation(): void {
-    this.isMobileNavigationOpen.update((isOpen) => !isOpen);
+    if (this.isMobileNavigationOpen()) {
+      this.closeMobileNavigation();
+      return;
+    }
+
+    this.isMobileNavigationOpen.set(true);
+    this.document.defaultView?.setTimeout(() => {
+      this.document
+        .querySelector<HTMLAnchorElement>('#mobile-navigation .navigation-links a')
+        ?.focus();
+    }, 0);
   }
 
   protected closeMobileNavigation(): void {
@@ -55,6 +76,7 @@ export class Header {
   protected onEscapeKey(): void {
     if (this.isMobileNavigationOpen()) {
       this.closeMobileNavigation();
+      queueMicrotask(() => this.menuToggle?.nativeElement.focus());
     }
   }
 }

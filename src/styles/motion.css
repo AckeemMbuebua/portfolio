@@ -3,6 +3,10 @@
     scroll-behavior: smooth;
     scroll-padding-top: var(--header-height);
   }
+
+  [id] {
+    scroll-margin-top: var(--header-height);
+  }
 }
 
 @layer utilities {

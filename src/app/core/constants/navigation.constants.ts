@@ -1,3 +1,5 @@
+import { HAS_CONFIGURED_CONTACT } from '../../data/contact.data';
+
 export interface NavigationItem {
   label: string;
   route: string;
@@ -15,4 +17,3 @@ const NAVIGATION_ITEMS: readonly NavigationItem[] = [
 export const MAIN_NAVIGATION: readonly NavigationItem[] = HAS_CONFIGURED_CONTACT
   ? NAVIGATION_ITEMS
   : NAVIGATION_ITEMS.filter((item) => item.fragment !== 'contact');
-import { HAS_CONFIGURED_CONTACT } from '../../data/contact.data';

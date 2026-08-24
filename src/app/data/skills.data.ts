@@ -8,16 +8,16 @@ export const SKILL_CATEGORIES: readonly SkillCategory[] = [
   {
     id: 'web-development',
     title: 'Développement web',
-    skills: ['Angular', 'TypeScript', 'JavaScript', 'React', 'Tailwind CSS', 'Git et GitHub'],
+    skills: ['Angular', 'TypeScript', 'JavaScript', 'React', 'Tailwind CSS', 'Git & GitHub'],
   },
   {
     id: 'interface-experience',
-    title: 'Interfaces et expérience utilisateur',
+    title: 'UI/UX',
     skills: ['Conception d’interfaces', 'Responsive Design', 'Design systems', 'UI/UX Design'],
   },
   {
     id: 'graphic-design',
-    title: 'Design graphique',
+    title: 'Graphisme',
     skills: [
       'Identité visuelle',
       'Mise en page',

@@ -21,7 +21,7 @@ export const PORTFOLIO_EXPERIENCES: readonly PortfolioExperience[] = [
     organization: 'CINOLU',
     period: 'Depuis juillet 2025',
     description:
-      'Développement et amélioration d’interfaces web, normalisation des composants et participation à l’évolution de plusieurs plateformes numériques.',
+      'Mon travail porte sur le développement et l’amélioration d’interfaces web, ainsi que sur la normalisation des composants de plusieurs plateformes.',
   },
   {
     id: 'cinolu-internship',

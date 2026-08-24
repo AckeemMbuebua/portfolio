@@ -1,5 +1,4 @@
-import { DOCUMENT } from '@angular/common';
-import { AfterViewInit, Component, computed, inject, input } from '@angular/core';
+import { Component, computed, input } from '@angular/core';
 import {
   CONTACT_INFORMATION,
   ContactInformation,
@@ -22,9 +21,8 @@ interface ContactLink {
   templateUrl: './contact-section.html',
   styleUrl: './contact-section.css',
 })
-export class ContactSection implements AfterViewInit {
+export class ContactSection {
   readonly information = input<ContactInformation>(CONTACT_INFORMATION);
-  private readonly document = inject(DOCUMENT);
   protected readonly hasContact = computed(() => hasConfiguredContact(this.information()));
   protected readonly links = computed<readonly ContactLink[]>(() => {
     const information = this.information();
@@ -49,17 +47,6 @@ export class ContactSection implements AfterViewInit {
         external: true,
         accessibleLabel: `Contacter ${information.name} sur WhatsApp`,
         primary: true,
-      });
-    }
-
-    if (information.phoneInternational) {
-      links.push({
-        label: 'Téléphone',
-        value: information.phoneDisplay,
-        href: `tel:${information.phoneInternational}`,
-        external: false,
-        accessibleLabel: `Appeler ${information.name}`,
-        primary: false,
       });
     }
 
@@ -98,20 +85,4 @@ export class ContactSection implements AfterViewInit {
 
     return links;
   });
-
-  ngAfterViewInit(): void {
-    const view = this.document.defaultView;
-
-    if (!view || view.location.hash !== '#contact') {
-      return;
-    }
-
-    const alignContactSection = (): void => {
-      this.document.getElementById('contact')?.scrollIntoView({ block: 'start' });
-    };
-
-    view.requestAnimationFrame(alignContactSection);
-    view.setTimeout(alignContactSection, 250);
-    view.setTimeout(alignContactSection, 750);
-  }
 }

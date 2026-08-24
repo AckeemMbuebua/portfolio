@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import { DEFAULT_PAGE_DESCRIPTION, DEFAULT_PAGE_TITLE } from './data/seo.data';
 
 export const routes: Routes = [
   {
@@ -8,10 +9,9 @@ export const routes: Routes = [
     children: [
       {
         path: '',
-        title: 'Ackeem Mbuebua — Développeur Front-end et Designer graphique à Lubumbashi',
+        title: DEFAULT_PAGE_TITLE,
         data: {
-          seoDescription:
-            'Portfolio d’Ackeem Mbuebua, développeur front-end et designer graphique basé à Lubumbashi. Découvrez ses projets web, ses travaux UI/UX et ses réalisations graphiques.',
+          seoDescription: DEFAULT_PAGE_DESCRIPTION,
         },
         loadComponent: () =>
           import('./features/home/home-page').then((component) => component.HomePage),
@@ -44,6 +44,7 @@ export const routes: Routes = [
         data: {
           seoDescription:
             'Cette page n’existe pas ou a été déplacée. Retrouvez le portfolio et les projets d’Ackeem Mbuebua.',
+          seoRobots: 'noindex, follow',
         },
         loadComponent: () =>
           import('./features/not-found/not-found-page').then((component) => component.NotFoundPage),

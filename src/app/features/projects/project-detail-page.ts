@@ -58,6 +58,11 @@ export class ProjectDetailPage {
           : 'Cette étude de cas n’est pas disponible dans le portfolio d’Ackeem Mbuebua.',
         path: `/projets/${this.slug()}`,
         type: 'article',
+        imagePath: project?.coverImage.src,
+        imageAlt: project?.coverImage.alt,
+        imageWidth: project?.coverImage.width,
+        imageHeight: project?.coverImage.height,
+        robots: project ? 'index, follow' : 'noindex, follow',
       });
     });
   }

@@ -1,7 +1,9 @@
 # Portfolio d’Ackeem Mbuebua
 
+## Présentation
+
 Portfolio personnel d’Ackeem Mbuebua, développeur front-end et designer graphique basé à
-Lubumbashi. Le site présente des projets web, des missions d’appui front-end et des travaux de
+Lubumbashi. Le site présente ses projets web, ses missions d’appui front-end et ses travaux de
 design graphique.
 
 ## Stack
@@ -30,27 +32,26 @@ pnpm format:check
 pnpm build
 ```
 
-Le build de production est généré dans `dist/portfolio/browser`.
+## Build
 
-## Structure essentielle
+`pnpm build` génère la version de production dans `dist/portfolio/browser`.
 
-- `src/app/data` : contenus structurés du portfolio ;
-- `src/app/features` : pages et sections principales ;
+## Structure
+
+- `src/app/data` : contenus structurés et coordonnées professionnelles ;
+- `src/app/features` : pages, sections et études de cas ;
 - `src/app/layout` : en-tête, navigation et pied de page ;
-- `public` : médias réellement servis par le site ;
+- `public` : images optimisées et fichiers SEO servis en production ;
 - `assets/sources` : sources haute définition non déployées.
 
-## Configuration avant mise en ligne
+## Configuration
 
-Les coordonnées professionnelles et les liens sociaux sont centralisés dans
-`src/app/data/contact.data.ts`. Les boutons, la navigation et la section Contact utilisent cette
-source unique.
-
-Restent également à confirmer avant publication : les liens publics du Groupe Afrimmo et des deux
-missions Ukamili, le CV téléchargeable, ainsi que le domaine final. Le domaine permettra de finaliser
-les URLs canoniques absolues et le sitemap. Aucun secret ou jeton ne doit être ajouté au dépôt.
+Les coordonnées professionnelles sont centralisées dans `src/app/data/contact.data.ts`. Les
+métadonnées partagées et l’origine de production `https://mbuebua.me` sont définies dans
+`src/app/data/seo.data.ts`.
 
 ## Déploiement
 
-`vercel.json` configure le framework Angular, la commande de build, le dossier de sortie et la
-réécriture des routes de l’application. Aucun déploiement n’est déclenché par les scripts du projet.
+`vercel.json` configure le build Angular, le dossier de sortie et la réécriture des routes. Le
+domaine `mbuebua.me` devra être connecté au projet depuis Vercel après le premier déploiement.
+Aucun déploiement n’est déclenché par les scripts du dépôt.

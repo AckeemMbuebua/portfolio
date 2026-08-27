@@ -8,9 +8,9 @@ export interface NavigationItem {
 
 const NAVIGATION_ITEMS: readonly NavigationItem[] = [
   { label: 'Accueil', route: '/' },
-  { label: 'À propos', route: '/', fragment: 'a-propos' },
+  { label: 'À propos', route: '/', fragment: 'about' },
   { label: 'Réalisations', route: '/projets' },
-  { label: 'Parcours', route: '/', fragment: 'parcours' },
+  { label: 'Parcours', route: '/', fragment: 'course' },
   { label: 'Contact', route: '/', fragment: 'contact' },
 ];
 

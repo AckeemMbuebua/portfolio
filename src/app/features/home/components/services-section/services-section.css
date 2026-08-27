@@ -3,6 +3,8 @@
 }
 
 .services-section {
+  --color-focus-ring: var(--color-focus-ring-inverse);
+
   scroll-margin-top: var(--header-height);
   background: var(--color-foreground);
   color: var(--color-surface);
@@ -15,9 +17,7 @@
 }
 
 .services-heading app-section-title {
-  --color-primary: var(--color-secondary);
-  --color-muted: rgb(255 255 255 / 0.52);
-  --color-border: rgb(255 255 255 / 0.16);
+  --section-kicker-color: var(--color-accent);
 }
 
 .services-heading > p {
@@ -46,7 +46,7 @@
 
 .service-index {
   padding-top: 0.35rem;
-  color: var(--color-secondary);
+  color: var(--color-accent);
   font-size: 0.625rem;
   font-weight: 650;
 }

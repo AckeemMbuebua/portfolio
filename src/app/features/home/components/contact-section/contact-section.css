@@ -25,7 +25,15 @@
   line-height: 1.7;
 }
 
+.contact-introduction app-section-title {
+  --section-marker-border: var(--color-border);
+  --section-marker-background: transparent;
+  --section-marker-foreground: var(--color-muted);
+}
+
 .contact-links {
+  --color-focus-ring: var(--color-focus-ring-inverse);
+
   display: grid;
   overflow: hidden;
   border-radius: var(--radius-card);
@@ -43,6 +51,17 @@
 
 .contact-link {
   text-decoration: none;
+}
+
+.contact-link:focus-visible {
+  outline-offset: -8px;
+}
+
+.contact-link:hover strong {
+  text-decoration: underline;
+  text-decoration-color: var(--color-accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
 }
 
 .contact-link--primary {

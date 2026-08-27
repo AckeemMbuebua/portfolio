@@ -9,9 +9,14 @@
   --color-primary: #0f4c81;
   --color-primary-hover: #0b3c66;
   --color-primary-soft: #e8f1f8;
-  --color-secondary: #0ea5e9;
-  --color-accent: #f59e0b;
-  --color-accent-yellow: #ffc000;
+  --color-accent: #ffc000;
+  --color-accent-contrast: var(--color-foreground);
+  --color-accent-soft: color-mix(in srgb, var(--color-accent) 14%, var(--color-surface));
+  --color-accent-subtle: color-mix(in srgb, var(--color-accent) 6%, var(--color-background));
+  --color-accent-glow: color-mix(in srgb, var(--color-accent) 12%, transparent);
+  --color-focus-ring: var(--color-primary);
+  --color-focus-ring-inverse: var(--color-accent);
+  --color-accent-yellow: var(--color-accent);
 
   --container-content: 80rem;
 

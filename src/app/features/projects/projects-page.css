@@ -11,6 +11,8 @@ app-project-grid {
 }
 
 .projects-hero {
+  --color-focus-ring: var(--color-focus-ring-inverse);
+
   position: relative;
   overflow: hidden;
   background: var(--color-foreground);
@@ -30,7 +32,7 @@ app-project-grid {
   right: -10rem;
   width: 34rem;
   height: 34rem;
-  background: radial-gradient(circle, rgb(14 165 233 / 0.18), transparent 68%);
+  background: radial-gradient(circle, var(--color-accent-glow), transparent 68%);
 }
 
 .projects-hero::after {
@@ -38,7 +40,8 @@ app-project-grid {
   left: 12%;
   width: 28rem;
   height: 28rem;
-  background: radial-gradient(circle, rgb(245 158 11 / 0.1), transparent 70%);
+  background: radial-gradient(circle, var(--color-accent-glow), transparent 70%);
+  opacity: 0.5;
 }
 
 .projects-hero-inner {
@@ -89,8 +92,10 @@ app-project-grid {
   width: 1.75rem;
   height: 1.75rem;
   place-items: center;
-  border: 1px solid rgb(255 255 255 / 0.18);
+  border: 1px solid var(--color-accent);
   border-radius: 50%;
+  background: var(--color-accent);
+  color: var(--color-accent-contrast);
   font-size: 0.5625rem;
 }
 

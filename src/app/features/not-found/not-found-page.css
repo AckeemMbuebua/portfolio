@@ -3,6 +3,8 @@
 }
 
 .not-found {
+  --color-focus-ring: var(--color-focus-ring-inverse);
+
   position: relative;
   display: grid;
   min-height: calc(100dvh - var(--header-height));
@@ -31,7 +33,7 @@
   width: min(52rem, 90vw);
   aspect-ratio: 1;
   border-radius: 50%;
-  background: radial-gradient(circle, rgb(14 165 233 / 0.18), transparent 67%);
+  background: radial-gradient(circle, var(--color-accent-glow), transparent 67%);
   pointer-events: none;
   transform: translate(-50%, -50%);
 }
@@ -61,7 +63,7 @@
 
 .not-found-kicker {
   margin-bottom: 1rem;
-  color: var(--color-secondary);
+  color: var(--color-accent);
   font-size: 0.7rem;
   font-weight: 650;
   letter-spacing: 0.14em;

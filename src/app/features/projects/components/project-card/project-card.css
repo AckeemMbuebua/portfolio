@@ -102,6 +102,10 @@ h3 {
   transition: transform 160ms ease-out;
 }
 
+.case-study-link:hover {
+  background: var(--color-accent-subtle);
+}
+
 .case-study-link:hover svg {
   transform: translateX(0.2rem);
 }

@@ -13,7 +13,7 @@ export interface ContactInformation {
 
 export const CONTACT_INFORMATION: ContactInformation = {
   name: 'Ackeem Mbuebua',
-  email: 'mbueuaka@gmail.com',
+  email: 'contact@ackeem.dev',
   phoneDisplay: '+243 970 228 283',
   phoneInternational: '+243970228283',
   whatsappUrl: 'https://wa.me/243970228283',

@@ -15,6 +15,8 @@ export interface PortfolioProject {
   liveUrl?: string;
   title: string;
   shortDescription: string;
+  context: string;
+  need: string;
   category: ProjectCategory;
   featured: boolean;
   role: string;

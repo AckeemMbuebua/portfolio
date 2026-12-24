@@ -10,6 +10,9 @@ export const PORTFOLIO_PROJECTS: readonly PortfolioProject[] = [
     slug: 'cinolu',
     liveUrl: 'https://cinolu.org',
     title: 'cinolu.org',
+    context:
+      'Contribution collective à la refonte du site de CINOLU, dans le cadre de mon travail chez CINOLU.',
+    need: 'Harmoniser les interfaces publiques et les espaces utilisateurs, et les adapter aux écrans mobiles.',
     shortDescription:
       'J’ai participé à la refonte de cinolu.org en développant et en ajustant plusieurs interfaces Angular, avec un travail sur les composants, le responsive et les espaces publics et utilisateurs.',
     category: 'web-platform',
@@ -33,6 +36,8 @@ export const PORTFOLIO_PROJECTS: readonly PortfolioProject[] = [
     id: 'groupe-afrimmo',
     slug: 'groupe-afrimmo',
     title: 'Groupe Afrimmo',
+    context: 'Développement front-end du site vitrine immobilier du Groupe Afrimmo.',
+    need: 'Présenter les activités et les services en français et en anglais, sur ordinateur et sur mobile.',
     shortDescription:
       'J’ai développé l’interface du site vitrine du Groupe Afrimmo afin de présenter ses activités et ses services en français et en anglais.',
     category: 'real-estate-website',
@@ -56,6 +61,8 @@ export const PORTFOLIO_PROJECTS: readonly PortfolioProject[] = [
     id: 'infoquiz',
     slug: 'infoquiz',
     title: 'InfoQuiz',
+    context: 'Projet académique de conception et de développement d’une application de bureau.',
+    need: 'Permettre aux étudiants de répondre à des quiz selon leur promotion et leur niveau, avec une gestion des questions et des résultats.',
     shortDescription:
       'Application académique de quiz informatique permettant aux étudiants de répondre à des questions selon leur promotion et leur niveau de difficulté.',
     category: 'academic-desktop-application',

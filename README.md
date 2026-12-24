@@ -30,11 +30,16 @@ pnpm start
 pnpm typecheck
 pnpm format:check
 pnpm build
+pnpm verify:build
 ```
 
 ## Build
 
-`pnpm build` génère la version de production dans `dist/portfolio/browser`.
+`pnpm build` génère la version de production dans `dist/portfolio/browser`, puis les métadonnées
+HTML des cinq routes publiques via `scripts/generate-route-metadata.mjs`. Ce script réutilise
+les données de contact, de projets et de SEO. Les aperçus sociaux disposent ainsi du titre,
+de la description et de l’image de chaque étude de cas sans exécuter JavaScript.
+Le contenu des pages reste rendu côté navigateur : il ne s’agit pas d’un prérendu complet.
 
 ## Structure
 
@@ -47,11 +52,11 @@ pnpm build
 ## Configuration
 
 Les coordonnées professionnelles sont centralisées dans `src/app/data/contact.data.ts`. Les
-métadonnées partagées et l’origine de production `https://mbuebua.me` sont définies dans
+métadonnées partagées et l’origine de production `https://www.ackeem.dev` sont définies dans
 `src/app/data/seo.data.ts`.
 
 ## Déploiement
 
-`vercel.json` configure le build Angular, le dossier de sortie et la réécriture des routes. Le
-domaine `mbuebua.me` devra être connecté au projet depuis Vercel après le premier déploiement.
+`vercel.json` configure le build Angular, le dossier de sortie et la réécriture des routes.
+Les URL publiques utilisent `https://www.ackeem.dev`. La configuration de domaine existante est conservée.
 Aucun déploiement n’est déclenché par les scripts du dépôt.

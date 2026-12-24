@@ -170,6 +170,7 @@ h3 {
 
 .graphic-dialog__close {
   position: absolute;
+  z-index: 1;
   top: 1rem;
   right: 1rem;
   display: grid;

@@ -190,7 +190,7 @@ h1 span {
 
 .domain-number {
   padding-top: 0.2rem;
-  color: var(--color-accent-yellow);
+  color: var(--color-primary);
   font-size: 0.7rem;
   font-weight: 700;
   letter-spacing: 0.1em;

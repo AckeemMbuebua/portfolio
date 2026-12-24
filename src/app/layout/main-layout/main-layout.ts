@@ -37,6 +37,15 @@ export class MainLayout implements AfterViewInit {
     this.scrollToFragment(this.router.url);
   }
 
+  protected get mainContentHref(): string {
+    return this.router.url.split('#')[0] + '#main-content';
+  }
+
+  protected skipToContent(event: Event): void {
+    event.preventDefault();
+    this.document.getElementById('main-content')?.focus();
+  }
+
   private scrollToFragment(url: string): void {
     const fragment = this.router.parseUrl(url).fragment;
     const view = this.document.defaultView;

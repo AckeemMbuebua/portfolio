@@ -3,6 +3,7 @@ import { Injectable, inject } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
 import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
 import { filter } from 'rxjs';
+import { PORTFOLIO_PROJECTS } from '../../data/projects.data';
 import { CONTACT_INFORMATION } from '../../data/contact.data';
 import {
   DEFAULT_PAGE_DESCRIPTION,
@@ -49,6 +50,22 @@ export class SeoService {
           route = route.firstChild;
         }
 
+        const slug = route.paramMap.get('slug');
+        const project = PORTFOLIO_PROJECTS.find((item) => item.slug === slug);
+        if (slug) {
+          this.setPageMetadata({
+            title: route.title ?? DEFAULT_PAGE_TITLE,
+            description: project?.shortDescription ?? 'Cette étude de cas n’est pas disponible.',
+            path: event.urlAfterRedirects,
+            type: 'article',
+            imagePath: project?.coverImage.src,
+            imageAlt: project?.coverImage.alt,
+            imageWidth: project?.coverImage.width,
+            imageHeight: project?.coverImage.height,
+            robots: project ? 'index, follow' : 'noindex, follow',
+          });
+          return;
+        }
         this.setPageMetadata({
           title: route.title ?? DEFAULT_PAGE_TITLE,
           description:

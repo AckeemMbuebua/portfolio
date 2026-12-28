@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { RouterLink, RouterLinkActive } from '@angular/router';
 import { MAIN_NAVIGATION } from '../../core/constants/navigation.constants';
 import { CONTACT_INFORMATION } from '../../data/contact.data';
 
@@ -12,7 +12,7 @@ interface FooterContactLink {
 
 @Component({
   selector: 'app-footer',
-  imports: [RouterLink],
+  imports: [RouterLink, RouterLinkActive],
   templateUrl: './footer.html',
   styleUrl: './footer.css',
 })

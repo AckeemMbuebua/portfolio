@@ -11,7 +11,7 @@
 
 .footer-inner {
   display: grid;
-  gap: clamp(3rem, 7vw, 5rem);
+  gap: clamp(2rem, 4vw, 3rem);
   padding-block: clamp(3rem, 7vw, 5rem) 1.5rem;
 }
 
@@ -23,6 +23,7 @@
 .footer-brand {
   display: inline-flex;
   width: fit-content;
+  min-height: 44px;
   align-items: center;
   gap: 0.75rem;
   font-size: 1rem;
@@ -62,6 +63,9 @@
 }
 
 .footer-social-links a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
   padding-block: 0.25rem;
   border-bottom: 1px solid rgb(255 255 255 / 0.28);
   color: rgb(255 255 255 / 0.72);
@@ -92,6 +96,13 @@
 }
 
 .footer-navigation a:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--color-accent);
+  text-underline-offset: 0.2em;
+}
+
+.footer-navigation a[aria-current] {
+  color: var(--color-surface);
   text-decoration: underline;
   text-decoration-color: var(--color-accent);
   text-underline-offset: 0.2em;

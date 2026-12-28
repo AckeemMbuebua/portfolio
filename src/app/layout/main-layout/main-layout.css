@@ -3,6 +3,11 @@
   min-height: 100dvh;
 }
 
+:host(.scroll-position-pending) main,
+:host(.scroll-position-pending) app-footer {
+  visibility: hidden;
+}
+
 .skip-link {
   position: fixed;
   z-index: 100;

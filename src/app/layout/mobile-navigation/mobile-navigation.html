@@ -1,10 +1,8 @@
 @if (open()) {
   <nav id="mobile-navigation" class="mobile-navigation" aria-label="Navigation mobile">
     <div class="site-container mobile-navigation-inner">
-      <p class="navigation-label">Navigation</p>
-
       <div class="navigation-links">
-        @for (item of items(); track item.label; let index = $index) {
+        @for (item of items(); track item.label) {
           <a
             [routerLink]="item.route"
             [fragment]="item.fragment"
@@ -15,10 +13,9 @@
               matrixParams: 'ignored',
               fragment: item.route === '/projets' ? 'ignored' : 'exact',
             }"
-            ariaCurrentWhenActive="page"
+            [ariaCurrentWhenActive]="item.fragment ? 'location' : 'page'"
             (click)="closeRequested.emit()"
           >
-            <span aria-hidden="true">0{{ index + 1 }}</span>
             {{ item.label }}
           </a>
         }

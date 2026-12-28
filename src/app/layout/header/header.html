@@ -17,14 +17,27 @@
             matrixParams: 'ignored',
             fragment: item.route === '/projets' ? 'ignored' : 'exact',
           }"
-          ariaCurrentWhenActive="page"
+          [ariaCurrentWhenActive]="item.fragment ? 'location' : 'page'"
         >
           {{ item.label }}
         </a>
       }
     </nav>
 
-    <a class="contact-link" routerLink="/" fragment="contact">Me contacter</a>
+    <a
+      class="contact-link"
+      routerLink="/"
+      fragment="contact"
+      routerLinkActive="contact-active"
+      [routerLinkActiveOptions]="{
+        paths: 'exact',
+        queryParams: 'ignored',
+        matrixParams: 'ignored',
+        fragment: 'exact',
+      }"
+      ariaCurrentWhenActive="location"
+      >Me contacter</a
+    >
 
     <button
       #menuToggle
@@ -51,5 +64,5 @@
 <app-mobile-navigation
   [open]="isMobileNavigationOpen()"
   [items]="mobileNavigationItems"
-  (closeRequested)="closeMobileNavigation()"
+  (closeRequested)="closeMobileNavigation(false)"
 />

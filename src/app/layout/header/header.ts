@@ -9,7 +9,8 @@ import {
   inject,
   signal,
 } from '@angular/core';
-import { RouterLink, RouterLinkActive } from '@angular/router';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { NavigationStart, Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { MAIN_NAVIGATION } from '../../core/constants/navigation.constants';
 import { MobileNavigation } from '../mobile-navigation/mobile-navigation';
 
@@ -31,8 +32,14 @@ export class Header {
 
   private readonly document = inject(DOCUMENT);
   private readonly renderer = inject(Renderer2);
+  private readonly router = inject(Router);
 
   constructor() {
+    this.router.events.pipe(takeUntilDestroyed()).subscribe((event) => {
+      if (event instanceof NavigationStart && this.isMobileNavigationOpen()) {
+        this.closeMobileNavigation(false);
+      }
+    });
     effect(() => {
       if (this.isMobileNavigationOpen()) {
         this.renderer.setStyle(this.document.body, 'overflow', 'hidden');
@@ -56,10 +63,10 @@ export class Header {
     }, 0);
   }
 
-  protected closeMobileNavigation(): void {
+  protected closeMobileNavigation(restoreFocus = true): void {
     this.isMobileNavigationOpen.set(false);
-    if (this.document.activeElement?.closest('#mobile-navigation')) {
-      queueMicrotask(() => this.menuToggle?.nativeElement.focus());
+    if (restoreFocus && this.document.activeElement?.closest('#mobile-navigation')) {
+      queueMicrotask(() => this.menuToggle?.nativeElement.focus({ preventScroll: true }));
     }
   }
 
@@ -86,7 +93,7 @@ export class Header {
   @HostListener('window:resize')
   protected onWindowResize(): void {
     if (window.innerWidth >= 1024) {
-      this.closeMobileNavigation();
+      this.closeMobileNavigation(false);
     }
   }
 
@@ -94,7 +101,7 @@ export class Header {
   protected onEscapeKey(): void {
     if (this.isMobileNavigationOpen()) {
       this.closeMobileNavigation();
-      queueMicrotask(() => this.menuToggle?.nativeElement.focus());
+      queueMicrotask(() => this.menuToggle?.nativeElement.focus({ preventScroll: true }));
     }
   }
 }

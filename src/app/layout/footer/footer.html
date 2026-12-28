@@ -24,7 +24,19 @@
 
     <nav class="footer-navigation" aria-label="Navigation du pied de page">
       @for (item of navigationItems; track item.label) {
-        <a [routerLink]="item.route" [fragment]="item.fragment">{{ item.label }}</a>
+        <a
+          [routerLink]="item.route"
+          [fragment]="item.fragment"
+          routerLinkActive
+          [routerLinkActiveOptions]="{
+            paths: item.route === '/projets' ? 'subset' : 'exact',
+            queryParams: 'ignored',
+            matrixParams: 'ignored',
+            fragment: item.route === '/projets' ? 'ignored' : 'exact',
+          }"
+          [ariaCurrentWhenActive]="item.fragment ? 'location' : 'page'"
+          >{{ item.label }}</a
+        >
       }
     </nav>
 

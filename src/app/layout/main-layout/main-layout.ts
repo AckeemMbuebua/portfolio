@@ -1,8 +1,22 @@
-import { DOCUMENT, ViewportScroller } from '@angular/common';
-import { AfterViewInit, Component, DestroyRef, inject } from '@angular/core';
+﻿import { DOCUMENT, ViewportScroller } from '@angular/common';
+import {
+  AfterRenderRef,
+  Component,
+  ElementRef,
+  HostListener,
+  Injector,
+  afterNextRender,
+  inject,
+} from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { Router, RouterOutlet, Scroll as RouterScroll } from '@angular/router';
-import { filter } from 'rxjs';
+import {
+  NavigationEnd,
+  NavigationSkipped,
+  NavigationSkippedCode,
+  NavigationStart,
+  Router,
+  RouterOutlet,
+} from '@angular/router';
 import { Footer } from '../footer/footer';
 import { Header } from '../header/header';
 
@@ -12,29 +26,41 @@ import { Header } from '../header/header';
   templateUrl: './main-layout.html',
   styleUrl: './main-layout.css',
 })
-export class MainLayout implements AfterViewInit {
+export class MainLayout {
   private readonly document = inject(DOCUMENT);
   private readonly router = inject(Router);
-  private readonly destroyRef = inject(DestroyRef);
   private readonly viewportScroller = inject(ViewportScroller);
-  private previousRootScrollBehavior: string | null = null;
-  private restoreScrollBehaviorTimeout?: number;
+  private readonly injector = inject(Injector);
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+  private readonly view = this.document.defaultView;
+  private readonly positions = new Map<string, [number, number]>();
+  private entryKey?: string;
+  private lastPath?: string;
+  private pendingScroll?: AfterRenderRef;
 
   constructor() {
-    this.viewportScroller.setOffset(() => {
-      return [0, this.getHeaderHeight()];
+    this.viewportScroller.setHistoryScrollRestoration('manual');
+    this.viewportScroller.setOffset(() => [
+      0,
+      (this.document.querySelector<HTMLElement>('.site-header')?.offsetHeight ?? 0) + 12,
+    ]);
+
+    this.router.events.pipe(takeUntilDestroyed()).subscribe((event) => {
+      if (event instanceof NavigationStart) {
+        this.pendingScroll?.destroy();
+        this.setScrollPending(false);
+        this.savePosition();
+      } else if (event instanceof NavigationEnd) {
+        this.restoreEntry(event.urlAfterRedirects);
+      } else if (
+        event instanceof NavigationSkipped &&
+        event.code === NavigationSkippedCode.IgnoredSameUrlNavigation
+      ) {
+        const fragment = this.router.parseUrl(event.url).fragment;
+        this.scrollToFragment(fragment);
+        if (!fragment) this.focusContent();
+      }
     });
-
-    this.router.events
-      .pipe(
-        filter((event): event is RouterScroll => event instanceof RouterScroll),
-        takeUntilDestroyed(this.destroyRef),
-      )
-      .subscribe(() => this.scrollToFragment(this.router.url));
-  }
-
-  ngAfterViewInit(): void {
-    this.scrollToFragment(this.router.url);
   }
 
   protected get mainContentHref(): string {
@@ -46,64 +72,105 @@ export class MainLayout implements AfterViewInit {
     this.document.getElementById('main-content')?.focus();
   }
 
-  private scrollToFragment(url: string): void {
-    const fragment = this.router.parseUrl(url).fragment;
-    const view = this.document.defaultView;
+  @HostListener('window:pagehide')
+  protected savePosition(): void {
+    if (!this.entryKey) return;
 
-    if (!fragment || !view) {
+    const position = this.viewportScroller.getScrollPosition();
+    this.positions.set(this.entryKey, position);
+    try {
+      this.view?.sessionStorage.setItem(
+        `portfolio-scroll:${this.entryKey}`,
+        JSON.stringify(position),
+      );
+    } catch {
+      // In-memory positions still work when browser storage is unavailable.
+    }
+  }
+
+  private restoreEntry(url: string): void {
+    const history = this.view?.history;
+    const existingKey = history?.state?.portfolioScrollKey as string | undefined;
+    const position = existingKey ? this.readPosition(existingKey) : undefined;
+    const focusMain = Boolean(this.entryKey && !position);
+    const fragment = this.router.parseUrl(url).fragment;
+    const path = url.split(/[?#]/, 1)[0];
+    const pathChanged = this.lastPath !== path;
+    this.lastPath = path;
+    this.entryKey =
+      existingKey ?? this.view?.crypto.randomUUID?.() ?? `${Date.now()}-${Math.random()}`;
+
+    if (history && this.entryKey && !existingKey) {
+      history.replaceState({ ...history.state, portfolioScrollKey: this.entryKey }, '');
+    }
+
+    this.pendingScroll?.destroy();
+    if (!pathChanged) {
+      if (position) {
+        this.viewportScroller.scrollToPosition(position, { behavior: 'instant' });
+      } else {
+        this.scrollToFragment(fragment);
+        if (!fragment) this.focusContent();
+      }
       return;
     }
 
-    const root = this.document.documentElement;
-    if (this.previousRootScrollBehavior === null) {
-      this.previousRootScrollBehavior = root.style.scrollBehavior;
-    }
-    root.style.scrollBehavior = 'auto';
-
-    if (this.restoreScrollBehaviorTimeout !== undefined) {
-      view.clearTimeout(this.restoreScrollBehaviorTimeout);
+    // A different outlet can be present before its styles and layout have settled.
+    // Reveal it only when its restored position or anchor has been applied.
+    this.setScrollPending(Boolean(position || fragment));
+    if (!position && !fragment) {
+      this.viewportScroller.scrollToPosition([0, 0], { behavior: 'instant' });
     }
 
-    this.restoreScrollBehaviorTimeout = view.setTimeout(() => {
-      root.style.scrollBehavior = this.previousRootScrollBehavior ?? '';
-      this.previousRootScrollBehavior = null;
-      this.restoreScrollBehaviorTimeout = undefined;
-    }, 3000);
-
-    const scroll = (): void => {
-      const target = this.document.getElementById(fragment);
-
-      if (!target) {
-        return;
-      }
-
-      let targetTop = 0;
-      let currentElement: HTMLElement | null = target;
-
-      while (currentElement && currentElement !== this.document.body) {
-        targetTop += currentElement.offsetTop;
-        currentElement =
-          (currentElement.offsetParent as HTMLElement | null) ?? currentElement.parentElement;
-      }
-
-      view.scrollTo({
-        top: Math.max(0, targetTop - this.getHeaderHeight()),
-        behavior: 'auto',
-      });
-    };
-
-    view.requestAnimationFrame(() => {
-      scroll();
-      view.setTimeout(scroll, 250);
-      view.setTimeout(scroll, 750);
-      view.setTimeout(scroll, 1500);
-      view.setTimeout(scroll, 2500);
-    });
+    // The new outlet is rendered before calculating anchor or history coordinates.
+    this.pendingScroll = afterNextRender(
+      () => {
+        this.setScrollPending(false);
+        if (position) {
+          this.viewportScroller.scrollToPosition(position, { behavior: 'instant' });
+        } else {
+          this.scrollToFragment(fragment);
+          if (focusMain && !fragment) {
+            this.focusContent();
+          }
+        }
+      },
+      { injector: this.injector },
+    );
   }
 
-  private getHeaderHeight(): number {
-    return (
-      this.document.querySelector<HTMLElement>('.site-header')?.getBoundingClientRect().height ?? 0
-    );
+  private setScrollPending(pending: boolean): void {
+    this.host.nativeElement.classList.toggle('scroll-position-pending', pending);
+  }
+
+  private focusContent(): void {
+    this.document.getElementById('main-content')?.focus({ preventScroll: true });
+  }
+
+  private scrollToFragment(fragment: string | null): void {
+    const target = fragment ? this.document.getElementById(fragment) : null;
+    if (target && fragment) {
+      target.tabIndex = -1;
+      this.viewportScroller.scrollToAnchor(fragment, { behavior: 'instant' });
+    } else {
+      this.viewportScroller.scrollToPosition([0, 0], { behavior: 'instant' });
+    }
+  }
+
+  private readPosition(key: string): [number, number] | undefined {
+    const position = this.positions.get(key);
+    if (position) return position;
+
+    try {
+      const stored = JSON.parse(
+        this.view?.sessionStorage.getItem(`portfolio-scroll:${key}`) ?? 'null',
+      );
+      if (Array.isArray(stored) && stored.length === 2 && stored.every(Number.isFinite)) {
+        return [stored[0], stored[1]];
+      }
+    } catch {
+      // A new or unavailable storage entry falls back to its route or anchor.
+    }
+    return undefined;
   }
 }

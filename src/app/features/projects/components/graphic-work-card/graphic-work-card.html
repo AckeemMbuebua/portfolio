@@ -18,7 +18,8 @@
     <button
       class="graphic-work-card__action"
       type="button"
-      [attr.aria-haspopup]="'dialog'"
+      aria-haspopup="dialog"
+      [attr.aria-label]="'Voir le visuel de ' + work().title"
       (click)="openDialog($event)"
     >
       Voir le visuel
@@ -35,6 +36,7 @@
     [attr.aria-describedby]="dialogOpen() ? 'graphic-dialog-description-' + work().id : null"
     (cancel)="onDialogCancel($event)"
     (click)="onDialogClick($event)"
+    (keydown)="onDialogKeydown($event)"
   >
     @if (dialogOpen()) {
       <button
@@ -48,7 +50,12 @@
           <path d="M6 6 18 18M18 6 6 18" />
         </svg>
       </button>
-      <div class="graphic-dialog__content">
+      <div
+        class="graphic-dialog__content"
+        tabindex="0"
+        role="region"
+        aria-label="Visuel et description"
+      >
         <div class="graphic-dialog__media">
           <img
             [src]="work().coverImage.src"

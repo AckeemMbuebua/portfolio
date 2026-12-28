@@ -39,7 +39,9 @@ export class GraphicWorkCard {
       dialog.setAttribute('open', '');
     }
 
-    dialog.querySelector<HTMLButtonElement>('.graphic-dialog__close')?.focus();
+    dialog
+      .querySelector<HTMLButtonElement>('.graphic-dialog__close')
+      ?.focus({ preventScroll: true });
   }
 
   protected closeDialog(): void {
@@ -72,6 +74,22 @@ export class GraphicWorkCard {
     }
   }
 
+  protected onDialogKeydown(event: Event): void {
+    if (!(event instanceof KeyboardEvent) || event.key !== 'Tab') return;
+
+    const dialog = this.dialog?.nativeElement;
+    const close = dialog?.querySelector<HTMLButtonElement>('.graphic-dialog__close');
+    const content = dialog?.querySelector<HTMLElement>('.graphic-dialog__content');
+
+    if (event.shiftKey && event.target === close) {
+      event.preventDefault();
+      content?.focus({ preventScroll: true });
+    } else if (!event.shiftKey && event.target === content) {
+      event.preventDefault();
+      close?.focus({ preventScroll: true });
+    }
+  }
+
   @HostListener('document:keydown.escape', ['$event'])
   protected onEscape(event: Event): void {
     if (this.dialogOpen()) {
@@ -81,6 +99,6 @@ export class GraphicWorkCard {
   }
 
   private restoreFocus(): void {
-    queueMicrotask(() => this.openingButton?.focus());
+    queueMicrotask(() => this.openingButton?.focus({ preventScroll: true }));
   }
 }

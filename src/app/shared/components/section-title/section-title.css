@@ -4,7 +4,7 @@
 
 .section-title {
   display: grid;
-  gap: 1.5rem;
+  gap: 0.65rem;
 }
 
 .section-kicker {
@@ -18,20 +18,8 @@
   text-transform: uppercase;
 }
 
-.section-kicker span {
-  display: inline-grid;
-  width: 1.75rem;
-  height: 1.75rem;
-  place-items: center;
-  border: 1px solid var(--section-marker-border, var(--color-accent));
-  border-radius: 50%;
-  background: var(--section-marker-background, var(--color-accent));
-  color: var(--section-marker-foreground, var(--color-accent-contrast));
-  font-size: 0.5625rem;
-}
-
 h2 {
-  max-width: 19ch;
+  max-width: 24ch;
   color: var(--section-heading-color, currentColor);
   font-family: var(--font-sans);
   font-size: var(--section-heading-font-size);

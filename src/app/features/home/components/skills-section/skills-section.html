@@ -4,18 +4,16 @@
       <app-section-title
         headingId="skills-title"
         eyebrow="Compétences"
-        index="04"
-        title="Compétences techniques et graphiques."
+        title="Compétences et outils."
       />
 
       <p>Les compétences que j’utilise le plus souvent dans mes projets web et graphiques.</p>
     </div>
 
     <div class="skill-groups" aria-label="Compétences par domaine">
-      @for (category of categories; track category.id; let index = $index) {
+      @for (category of categories; track category.id) {
         <article class="skill-group">
           <header>
-            <span aria-hidden="true">{{ formatIndex(index) }}</span>
             <h3>{{ category.title }}</h3>
           </header>
 

@@ -4,8 +4,7 @@
       <app-section-title
         headingId="services-title"
         eyebrow="Services"
-        index="05"
-        title="Développement web, UI/UX et design graphique."
+        title="Des solutions pour votre activité."
       />
 
       <p>
@@ -15,10 +14,9 @@
     </div>
 
     <div class="service-list">
-      @for (service of services; track service.id; let index = $index) {
+      @for (service of services; track service.id) {
         <article class="service-card">
           <header>
-            <span class="service-index" aria-hidden="true">{{ formatIndex(index) }}</span>
             <h3>{{ service.title }}</h3>
           </header>
 

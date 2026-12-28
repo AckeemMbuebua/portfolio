@@ -10,7 +10,4 @@ import { SectionTitle } from '../../../../shared/components/section-title/sectio
 })
 export class SkillsSection {
   protected readonly categories = SKILL_CATEGORIES;
-  protected formatIndex(index: number): string {
-    return String(index + 1).padStart(2, '0');
-  }
 }

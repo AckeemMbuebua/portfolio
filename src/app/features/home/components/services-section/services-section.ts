@@ -10,8 +10,4 @@ import { SectionTitle } from '../../../../shared/components/section-title/sectio
 })
 export class ServicesSection {
   protected readonly services = PORTFOLIO_SERVICES;
-
-  protected formatIndex(index: number): string {
-    return String(index + 1).padStart(2, '0');
-  }
 }

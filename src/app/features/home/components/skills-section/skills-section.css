@@ -3,18 +3,17 @@
 }
 
 .skills-section {
-  scroll-margin-top: var(--header-height);
   background: var(--color-surface);
 }
 
 .skills-heading {
   display: grid;
   gap: 2rem;
-  margin-bottom: clamp(3rem, 7vw, 5.5rem);
+  margin-bottom: clamp(1.75rem, 4vw, 3rem);
 }
 
 .skills-heading > p {
-  max-width: 36rem;
+  max-width: 65ch;
   color: var(--color-muted);
   font-size: clamp(1rem, 1.5vw, 1.125rem);
   line-height: 1.7;
@@ -42,9 +41,9 @@
 .skill-group header {
   display: flex;
   align-items: baseline;
-  justify-content: space-between;
+  justify-content: flex-start;
   gap: 1rem;
-  padding-bottom: 1.5rem;
+  padding-bottom: 1rem;
   border-bottom: 1px solid var(--color-border);
 }
 
@@ -52,18 +51,8 @@
   border-color: rgb(255 255 255 / 0.14);
 }
 
-.skill-group header span {
-  color: var(--color-primary);
-  font-size: 0.625rem;
-  font-weight: 650;
-}
-
-.skill-group:first-child header span {
-  color: var(--color-accent);
-}
-
 .skill-group h3 {
-  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
   font-weight: 500;
   letter-spacing: -0.04em;
 }
@@ -72,7 +61,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0.55rem;
-  margin: 1.5rem 0 0;
+  margin: 1rem 0 0;
   padding: 0;
   list-style: none;
 }

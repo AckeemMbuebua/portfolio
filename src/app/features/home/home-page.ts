@@ -1,6 +1,5 @@
 import { Component } from '@angular/core';
 import { HAS_CONFIGURED_CONTACT } from '../../data/contact.data';
-import { RevealOnScrollDirective } from '../../shared/directives/reveal-on-scroll.directive';
 import { AboutSection } from './components/about-section/about-section';
 import { ContactSection } from './components/contact-section/contact-section';
 import { ExperienceSection } from './components/experience-section/experience-section';
@@ -19,7 +18,6 @@ import { SkillsSection } from './components/skills-section/skills-section';
     ServicesSection,
     ExperienceSection,
     ContactSection,
-    RevealOnScrollDirective,
   ],
   templateUrl: './home-page.html',
   styleUrl: './home-page.css',

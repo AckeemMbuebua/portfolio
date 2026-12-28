@@ -20,15 +20,9 @@
 }
 
 .contact-description {
-  max-width: 38rem;
+  max-width: 65ch;
   color: var(--color-muted);
   line-height: 1.7;
-}
-
-.contact-introduction app-section-title {
-  --section-marker-border: var(--color-border);
-  --section-marker-background: transparent;
-  --section-marker-foreground: var(--color-muted);
 }
 
 .contact-links {

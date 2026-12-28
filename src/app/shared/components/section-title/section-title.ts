@@ -9,5 +9,4 @@ export class SectionTitle {
   readonly headingId = input.required<string>();
   readonly eyebrow = input.required<string>();
   readonly title = input.required<string>();
-  readonly index = input<string>();
 }

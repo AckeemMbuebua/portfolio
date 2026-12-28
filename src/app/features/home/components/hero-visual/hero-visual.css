@@ -1,67 +1,44 @@
-:host {
+﻿:host {
   display: block;
   min-width: 0;
 }
 
 .hero-visual {
-  --portrait-stage-height: clamp(32rem, 48vw, 40rem);
-
   position: relative;
-  display: flex;
-  min-height: var(--portrait-stage-height);
-  align-items: flex-end;
-  justify-content: center;
+  display: grid;
+  width: 100%;
+  max-width: 34rem;
+  margin-inline: auto;
+  place-items: center;
   isolation: isolate;
 }
 
-.portrait-disc,
-.portrait-orbit {
+.portrait-disc {
   position: absolute;
-  top: 11%;
+  z-index: -1;
+  top: 5%;
   left: 50%;
+  width: 55%;
   aspect-ratio: 1;
   border-radius: 50%;
+  background: var(--color-accent);
   transform: translateX(-50%);
 }
 
-.portrait-disc {
-  z-index: -2;
-  width: min(90%, calc(var(--portrait-stage-height) * 0.75), 29rem);
-  background: var(--color-accent-yellow);
-}
-
-.portrait-orbit {
-  z-index: -1;
-  width: min(100%, calc(var(--portrait-stage-height) * 0.85), 33rem);
-  border: 1px solid color-mix(in srgb, var(--color-primary) 22%, transparent);
-}
-
-.portrait-marker {
-  position: absolute;
-  z-index: 3;
-  top: 19%;
-  right: 4%;
-  width: 0.625rem;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: var(--color-primary);
-  box-shadow: 0 0 0 0.45rem color-mix(in srgb, var(--color-primary) 10%, transparent);
-}
-
 .profile-portrait {
-  z-index: 2;
-  width: clamp(36rem, 53vw, 48rem);
-  max-width: none;
+  width: 100%;
   height: auto;
-  filter: drop-shadow(0 1.5rem 2rem rgb(15 23 42 / 0.1));
+  mask-image: linear-gradient(to bottom, #000 88%, transparent 100%);
 }
 
-@media (max-width: 36rem) {
+@media (max-width: 47.999rem) {
   .hero-visual {
-    --portrait-stage-height: 25rem;
+    max-width: 25rem;
   }
+}
 
-  .profile-portrait {
-    width: min(118vw, 29rem);
+@media (max-width: 35rem) {
+  .hero-visual {
+    max-width: 19rem;
   }
 }

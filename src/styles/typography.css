@@ -1,6 +1,5 @@
 @layer base {
   html {
-    min-width: 20rem;
     background: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-sans);
@@ -12,6 +11,8 @@
 
   body {
     min-height: 100dvh;
+    font-size: 1rem;
+    line-height: 1.6;
     margin: 0;
     background: var(--color-background);
     color: var(--color-foreground);

@@ -3,22 +3,21 @@
 }
 
 .selected-projects {
-  scroll-margin-top: var(--header-height);
   background: var(--color-background);
 }
 
 .selected-projects .section-spacing {
-  padding-block: clamp(4rem, 7vw, 6.5rem);
+  padding-block: var(--spacing-section);
 }
 
 .section-heading {
   display: grid;
   gap: 2rem;
-  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+  margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
 }
 
 .section-heading > p {
-  max-width: 36rem;
+  max-width: 65ch;
   color: var(--color-muted);
   font-size: clamp(1rem, 1.5vw, 1.125rem);
   line-height: 1.7;
@@ -36,7 +35,7 @@
 .selected-group > h3 {
   padding-bottom: 1rem;
   border-bottom: 1px solid var(--color-border);
-  font-size: clamp(1.25rem, 2.2vw, 1.75rem);
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
   font-weight: 550;
   letter-spacing: -0.04em;
 }

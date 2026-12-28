@@ -4,7 +4,6 @@
       <app-section-title
         headingId="experience-title"
         eyebrow="Parcours"
-        index="06"
         title="Expériences professionnelles et formation."
       />
 
@@ -12,11 +11,9 @@
     </div>
 
     <div class="experience-timeline">
-      @for (experience of experiences; track experience.id; let index = $index) {
+      @for (experience of experiences; track experience.id) {
         <article class="experience-item">
-          <div class="timeline-marker" aria-hidden="true">
-            <span>{{ formatIndex(index) }}</span>
-          </div>
+          <span class="timeline-marker" aria-hidden="true"></span>
 
           <header>
             @if (experience.period) {

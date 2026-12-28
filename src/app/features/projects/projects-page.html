@@ -1,24 +1,57 @@
 <div class="projects-page">
   <header class="projects-hero" aria-labelledby="projects-page-title">
     <div class="site-container projects-hero-inner">
-      <p class="projects-kicker">
-        <span aria-hidden="true">01</span>
-        Portfolio de réalisations
-      </p>
+      <p class="projects-kicker">Portfolio de réalisations</p>
 
       <div class="projects-introduction">
-        <h1 id="projects-page-title">Projets web, missions d’appui et travaux graphiques.</h1>
+        <h1 id="projects-page-title">Réalisations web et graphiques.</h1>
 
         <p>
-          La page distingue les projets développés, les interventions sur des produits existants et
-          les créations graphiques.
+          Découvrez mes projets web, mes interventions sur des produits existants et mes créations
+          graphiques.
         </p>
       </div>
 
       <nav class="projects-anchor-navigation" aria-label="Accès aux catégories de réalisations">
-        <a routerLink="/projets" fragment="developpement">Développement</a>
-        <a routerLink="/projets" fragment="graphisme">Design graphique</a>
-        <a routerLink="/projets" fragment="missions-appui">Missions d’appui</a>
+        <a
+          routerLink="/projets"
+          fragment="developpement"
+          routerLinkActive
+          [routerLinkActiveOptions]="{
+            paths: 'exact',
+            queryParams: 'ignored',
+            matrixParams: 'ignored',
+            fragment: 'exact',
+          }"
+          ariaCurrentWhenActive="location"
+          >Développement</a
+        >
+        <a
+          routerLink="/projets"
+          fragment="graphisme"
+          routerLinkActive
+          [routerLinkActiveOptions]="{
+            paths: 'exact',
+            queryParams: 'ignored',
+            matrixParams: 'ignored',
+            fragment: 'exact',
+          }"
+          ariaCurrentWhenActive="location"
+          >Design graphique</a
+        >
+        <a
+          routerLink="/projets"
+          fragment="missions-appui"
+          routerLinkActive
+          [routerLinkActiveOptions]="{
+            paths: 'exact',
+            queryParams: 'ignored',
+            matrixParams: 'ignored',
+            fragment: 'exact',
+          }"
+          ariaCurrentWhenActive="location"
+          >Missions d’appui</a
+        >
       </nav>
     </div>
   </header>

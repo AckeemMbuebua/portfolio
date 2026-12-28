@@ -11,6 +11,8 @@
         <div class="project-heading">
           <p class="project-kicker">{{ categoryLabel() }}</p>
           <h1>{{ project.title }}</h1>
+          <p class="project-intro">{{ project.shortDescription }}</p>
+          <p class="project-role"><strong>Rôle :</strong> {{ project.role }}</p>
 
           @if (project.liveUrl) {
             <a
@@ -42,49 +44,33 @@
     <div class="site-container case-study">
       <section class="case-study-section" aria-labelledby="project-presentation-title">
         <div class="section-label">
-          <span aria-hidden="true">01</span>
           <h2 id="project-presentation-title">Contexte et besoin</h2>
         </div>
 
         <div class="section-content section-content--lead">
-          <p>{{ project.shortDescription }}</p>
           <p>{{ project.context }}</p>
           <p>{{ project.need }}</p>
         </div>
       </section>
 
-      <section class="case-study-section" aria-labelledby="project-role-title">
-        <div class="section-label">
-          <span aria-hidden="true">02</span>
-          <h2 id="project-role-title">Mon rôle</h2>
-        </div>
-
-        <div class="section-content">
-          <p class="role-introduction">{{ project.role }}</p>
-        </div>
-      </section>
-
       <section class="case-study-section" aria-labelledby="project-contributions-title">
         <div class="section-label">
-          <span aria-hidden="true">03</span>
           <h2 id="project-contributions-title">Principales contributions</h2>
         </div>
 
         <div class="section-content">
-          <ol class="contribution-list">
-            @for (contribution of project.contributions; track contribution; let index = $index) {
+          <ul class="contribution-list">
+            @for (contribution of project.contributions; track contribution) {
               <li>
-                <span aria-hidden="true">{{ formatIndex(index) }}</span>
                 <p>{{ contribution }}</p>
               </li>
             }
-          </ol>
+          </ul>
         </div>
       </section>
 
       <section class="case-study-section" aria-labelledby="project-technologies-title">
         <div class="section-label">
-          <span aria-hidden="true">04</span>
           <h2 id="project-technologies-title">Technologies</h2>
         </div>
 
@@ -101,7 +87,6 @@
           aria-labelledby="project-gallery-title"
         >
           <div class="section-label">
-            <span aria-hidden="true">05</span>
             <h2 id="project-gallery-title">Captures</h2>
           </div>
 
@@ -125,6 +110,13 @@
         </section>
       }
     </div>
+
+    @if (hasContact) {
+      <section class="site-container case-contact" aria-labelledby="case-contact-title">
+        <h2 id="case-contact-title">Un projet similaire ?</h2>
+        <a routerLink="/" fragment="contact">Discuter de votre projet</a>
+      </section>
+    }
 
     <nav class="site-container project-pagination" aria-label="Navigation entre les projets">
       <div class="pagination-side pagination-side--previous">

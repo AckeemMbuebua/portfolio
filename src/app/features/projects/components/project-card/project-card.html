@@ -15,12 +15,6 @@
     <h3>{{ project().title }}</h3>
     <p class="project-description">{{ project().shortDescription }}</p>
 
-    <div class="technology-list" aria-label="Technologies principales">
-      @for (technology of visibleTechnologies(); track technology) {
-        <app-technology-badge [label]="technology" />
-      }
-    </div>
-
     <div class="project-footer">
       <a
         class="case-study-link"

@@ -19,37 +19,12 @@ app-project-grid {
   color: var(--color-surface);
 }
 
-.projects-hero::before,
-.projects-hero::after {
-  position: absolute;
-  border-radius: 50%;
-  content: '';
-  pointer-events: none;
-}
-
-.projects-hero::before {
-  top: -16rem;
-  right: -10rem;
-  width: 34rem;
-  height: 34rem;
-  background: radial-gradient(circle, var(--color-accent-glow), transparent 68%);
-}
-
-.projects-hero::after {
-  bottom: -14rem;
-  left: 12%;
-  width: 28rem;
-  height: 28rem;
-  background: radial-gradient(circle, var(--color-accent-glow), transparent 70%);
-  opacity: 0.5;
-}
-
 .projects-hero-inner {
   position: relative;
   z-index: 1;
   display: grid;
-  gap: clamp(2.5rem, 5vw, 4.5rem);
-  padding-block: clamp(4rem, 7vw, 6.5rem) clamp(2.5rem, 5vw, 4rem);
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  padding-block: var(--spacing-section);
 }
 
 .projects-anchor-navigation {
@@ -76,6 +51,11 @@ app-project-grid {
   color: var(--color-surface);
 }
 
+.projects-anchor-navigation a[aria-current] {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
 .projects-kicker {
   display: flex;
   align-items: center;
@@ -87,40 +67,28 @@ app-project-grid {
   text-transform: uppercase;
 }
 
-.projects-kicker span {
-  display: inline-grid;
-  width: 1.75rem;
-  height: 1.75rem;
-  place-items: center;
-  border: 1px solid var(--color-accent);
-  border-radius: 50%;
-  background: var(--color-accent);
-  color: var(--color-accent-contrast);
-  font-size: 0.5625rem;
-}
-
 .projects-introduction {
   display: grid;
   gap: 2rem;
 }
 
 h1 {
-  max-width: 14ch;
-  font-size: clamp(2.4rem, 5vw, 4.75rem);
+  max-width: 18ch;
+  font-size: clamp(2.25rem, 5vw, 4.5rem);
   font-weight: 450;
   letter-spacing: -0.06em;
-  line-height: 0.92;
+  line-height: 1.05;
 }
 
 .projects-introduction > p,
 .support-heading > p {
-  max-width: 38rem;
+  max-width: 65ch;
   line-height: 1.7;
 }
 
 .projects-introduction > p {
   color: rgb(255 255 255 / 0.64);
-  font-size: clamp(1rem, 1.7vw, 1.2rem);
+  font-size: clamp(1rem, 1.7vw, 1.125rem);
 }
 
 .projects-catalogue {
@@ -128,12 +96,7 @@ h1 {
 }
 
 .projects-catalogue .section-spacing {
-  padding-block: clamp(4rem, 7vw, 6.5rem);
-}
-
-.catalogue-section,
-.support-section {
-  scroll-margin-top: calc(var(--header-height) + 1rem);
+  padding-block: var(--spacing-section);
 }
 
 .catalogue-heading > p,
@@ -157,7 +120,7 @@ h2 {
 }
 
 .catalogue-heading + app-project-grid {
-  margin-top: clamp(2.5rem, 5vw, 4rem);
+  margin-top: clamp(1.5rem, 3vw, 2.5rem);
 }
 
 .support-section {
@@ -203,13 +166,13 @@ h2 {
 .support-media img {
   width: 100%;
   aspect-ratio: 16 / 10;
-  object-fit: cover;
-  object-position: top center;
+  object-fit: contain;
+  object-position: center;
 }
 
 .support-card h3 {
   margin-top: 0.75rem;
-  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
   font-weight: 550;
   letter-spacing: -0.045em;
 }

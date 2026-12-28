@@ -15,21 +15,21 @@
 
 .project-hero-inner {
   display: grid;
-  gap: clamp(2.5rem, 6vw, 5rem);
-  padding-block: clamp(2.5rem, 6vw, 5rem) clamp(3rem, 7vw, 5.5rem);
+  gap: clamp(1.25rem, 3vw, 2.5rem);
+  padding-block: clamp(1.5rem, 3.5vw, 3rem);
 }
 
 .breadcrumb {
   display: flex;
   flex-wrap: wrap;
   gap: 0.6rem;
-  color: rgb(255 255 255 / 0.56);
+  color: rgb(255 255 255 / 0.75);
   font-size: 0.75rem;
 }
 
 .breadcrumb a {
   color: rgb(255 255 255 / 0.82);
-  text-decoration: none;
+  text-decoration: underline;
 }
 
 .project-kicker {
@@ -46,19 +46,19 @@
 }
 
 h1 {
-  max-width: 14ch;
-  margin-top: 1.25rem;
-  font-size: clamp(3.25rem, 8vw, 7.5rem);
+  max-width: 22ch;
+  margin-top: 0.7rem;
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
   font-weight: 450;
   letter-spacing: -0.06em;
-  line-height: 0.92;
+  line-height: 1.05;
 }
 
 .project-live-link {
   display: inline-flex;
   min-height: 2.75rem;
   align-items: center;
-  margin-top: 2rem;
+  margin-top: 1.25rem;
   padding-inline: 1rem;
   border-radius: var(--radius-control);
   background: var(--color-surface);
@@ -73,24 +73,23 @@ h1 {
   margin-top: clamp(1.25rem, 4vw, 2.5rem);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-card);
-  background: var(--color-foreground);
-  box-shadow: var(--shadow-lifted);
+  background: var(--color-surface);
 }
 
 .project-cover img {
   width: 100%;
-  aspect-ratio: 16 / 10;
-  object-fit: cover;
+  height: auto;
+  object-fit: contain;
 }
 
 .case-study {
-  padding-block: clamp(4rem, 8vw, 7rem);
+  padding-block: clamp(1.5rem, 4vw, 3rem);
 }
 
 .case-study-section {
   display: grid;
-  gap: 2rem;
-  padding-block: clamp(2.5rem, 6vw, 4.5rem);
+  gap: 1rem;
+  padding-block: clamp(1.25rem, 3vw, 2.5rem);
   border-top: 1px solid var(--color-border);
 }
 
@@ -100,14 +99,8 @@ h1 {
   gap: 1rem;
 }
 
-.section-label span {
-  color: var(--color-primary);
-  font-size: 0.625rem;
-  font-weight: 650;
-}
-
 .section-label h2 {
-  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-size: clamp(1.75rem, 3.5vw, 2.75rem);
   font-weight: 500;
   letter-spacing: -0.05em;
 }
@@ -117,18 +110,12 @@ h1 {
 }
 
 .section-content--lead > p {
-  max-width: 42rem;
-  font-size: clamp(1.25rem, 2.5vw, 2rem);
+  max-width: 65ch;
+  font-size: clamp(1rem, 1.5vw, 1.125rem);
   font-weight: 450;
-  letter-spacing: -0.025em;
-  line-height: 1.45;
-}
-
-.role-introduction {
-  color: var(--color-primary);
-  font-size: clamp(1rem, 1.7vw, 1.125rem);
-  font-weight: 650;
-  line-height: 1.5;
+  letter-spacing: normal;
+  line-height: 1.65;
+  margin-bottom: 0.75rem;
 }
 
 .contribution-list {
@@ -138,17 +125,10 @@ h1 {
 }
 
 .contribution-list li {
-  display: grid;
-  grid-template-columns: 2rem 1fr;
-  gap: 1rem;
-  padding-block: 1.25rem;
-  border-bottom: 1px solid var(--color-border);
-}
-
-.contribution-list span {
-  padding-top: 0.15rem;
+  list-style: disc;
+  margin-left: 1.25rem;
+  padding-block: 0.55rem;
   color: var(--color-muted);
-  font-size: 0.625rem;
 }
 
 .contribution-list p {
@@ -290,4 +270,52 @@ h1 {
   .case-study-section:not(.case-study-section--stacked) {
     grid-template-columns: minmax(16rem, 0.7fr) minmax(0, 1.3fr);
   }
+}
+
+.project-intro {
+  max-width: 65ch;
+  margin-top: 1rem;
+  color: rgb(255 255 255 / 0.82);
+  font-size: clamp(1rem, 1.5vw, 1.125rem);
+  line-height: 1.65;
+}
+
+.project-role {
+  margin-top: 0.75rem;
+  color: var(--color-surface);
+}
+
+.case-contact {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 1.5rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.case-contact h2 {
+  font-size: clamp(1.75rem, 3vw, 2.75rem);
+}
+
+.case-contact a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-control);
+  background: var(--color-primary);
+  color: var(--color-surface);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.breadcrumb a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+}
+.breadcrumb {
+  align-items: center;
 }

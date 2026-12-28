@@ -4,6 +4,7 @@ import {
   PROJECT_CATEGORY_LABELS,
   PortfolioProject,
 } from '../../core/models/portfolio-project.model';
+import { HAS_CONFIGURED_CONTACT } from '../../data/contact.data';
 import { PORTFOLIO_PROJECTS } from '../../data/projects.data';
 import { TechnologyBadge } from '../../shared/components/technology-badge/technology-badge';
 
@@ -15,6 +16,7 @@ import { TechnologyBadge } from '../../shared/components/technology-badge/techno
 })
 export class ProjectDetailPage {
   readonly slug = input.required<string>();
+  protected readonly hasContact = HAS_CONFIGURED_CONTACT;
 
   protected readonly projectIndex = computed(() =>
     PORTFOLIO_PROJECTS.findIndex((project) => project.slug === this.slug()),
@@ -37,7 +39,4 @@ export class ProjectDetailPage {
     const project = this.project();
     return project ? PROJECT_CATEGORY_LABELS[project.category] : '';
   });
-  protected formatIndex(index: number): string {
-    return String(index + 1).padStart(2, '0');
-  }
 }

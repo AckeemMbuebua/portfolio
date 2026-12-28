@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { RouterLink, RouterLinkActive } from '@angular/router';
 import { PORTFOLIO_PROJECTS, SUPPORT_MISSIONS } from '../../data/projects.data';
 import { TechnologyBadge } from '../../shared/components/technology-badge/technology-badge';
 import { ProjectGrid } from './components/project-grid/project-grid';
@@ -7,7 +7,7 @@ import { GraphicWorkSection } from './components/graphic-work-section/graphic-wo
 
 @Component({
   selector: 'app-projects-page',
-  imports: [RouterLink, ProjectGrid, TechnologyBadge, GraphicWorkSection],
+  imports: [RouterLink, RouterLinkActive, ProjectGrid, TechnologyBadge, GraphicWorkSection],
   templateUrl: './projects-page.html',
   styleUrl: './projects-page.css',
 })

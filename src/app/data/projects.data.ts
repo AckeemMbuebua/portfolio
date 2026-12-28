@@ -14,7 +14,7 @@ export const PORTFOLIO_PROJECTS: readonly PortfolioProject[] = [
       'Contribution collective à la refonte du site de CINOLU, dans le cadre de mon travail chez CINOLU.',
     need: 'Harmoniser les interfaces publiques et les espaces utilisateurs, et les adapter aux écrans mobiles.',
     shortDescription:
-      'J’ai participé à la refonte de cinolu.org en développant et en ajustant plusieurs interfaces Angular, avec un travail sur les composants, le responsive et les espaces publics et utilisateurs.',
+      'Contribution collective à la refonte de cinolu.org : interfaces publiques, espaces utilisateurs et adaptation mobile.',
     category: 'web-platform',
     featured: true,
     role: 'Développeur front-end',
@@ -35,11 +35,12 @@ export const PORTFOLIO_PROJECTS: readonly PortfolioProject[] = [
   {
     id: 'groupe-afrimmo',
     slug: 'groupe-afrimmo',
+    liveUrl: 'https://www.groupeafrimmo.com/',
     title: 'Groupe Afrimmo',
     context: 'Développement front-end du site vitrine immobilier du Groupe Afrimmo.',
     need: 'Présenter les activités et les services en français et en anglais, sur ordinateur et sur mobile.',
     shortDescription:
-      'J’ai développé l’interface du site vitrine du Groupe Afrimmo afin de présenter ses activités et ses services en français et en anglais.',
+      'Développement de l’interface du site vitrine immobilier, en français et en anglais.',
     category: 'real-estate-website',
     featured: true,
     role: 'Développeur front-end',

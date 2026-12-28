@@ -89,6 +89,10 @@ h3 {
   stroke-width: 1.75;
 }
 
+.graphic-work-card__action:hover {
+  background: var(--color-accent-soft);
+}
+
 .graphic-dialog {
   position: fixed;
   inset: 0;
@@ -166,6 +170,7 @@ h3 {
 
 .graphic-dialog__close {
   position: absolute;
+  z-index: 1;
   top: 1rem;
   right: 1rem;
   display: grid;

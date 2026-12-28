@@ -58,6 +58,24 @@ export class Header {
 
   protected closeMobileNavigation(): void {
     this.isMobileNavigationOpen.set(false);
+    if (this.document.activeElement?.closest('#mobile-navigation')) {
+      queueMicrotask(() => this.menuToggle?.nativeElement.focus());
+    }
+  }
+
+  @HostListener('document:keydown', ['$event'])
+  protected onNavigationKeydown(event: KeyboardEvent): void {
+    if (!this.isMobileNavigationOpen() || event.key !== 'Tab') return;
+    const toggle = this.menuToggle?.nativeElement;
+    const links = this.document.querySelectorAll<HTMLAnchorElement>('#mobile-navigation a');
+    const last = links.item(links.length - 1);
+    if (event.shiftKey && this.document.activeElement === toggle) {
+      event.preventDefault();
+      last?.focus();
+    } else if (!event.shiftKey && this.document.activeElement === last) {
+      event.preventDefault();
+      toggle?.focus();
+    }
   }
 
   @HostListener('window:scroll')

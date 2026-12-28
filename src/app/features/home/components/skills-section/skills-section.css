@@ -59,7 +59,7 @@
 }
 
 .skill-group:first-child header span {
-  color: var(--color-secondary);
+  color: var(--color-accent);
 }
 
 .skill-group h3 {

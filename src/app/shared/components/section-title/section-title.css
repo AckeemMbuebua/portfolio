@@ -11,7 +11,7 @@
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  color: var(--color-primary);
+  color: var(--section-kicker-color, var(--color-primary));
   font-size: 0.6875rem;
   font-weight: 650;
   letter-spacing: 0.14em;
@@ -23,9 +23,10 @@
   width: 1.75rem;
   height: 1.75rem;
   place-items: center;
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--section-marker-border, var(--color-accent));
   border-radius: 50%;
-  color: var(--color-muted);
+  background: var(--section-marker-background, var(--color-accent));
+  color: var(--section-marker-foreground, var(--color-accent-contrast));
   font-size: 0.5625rem;
 }
 

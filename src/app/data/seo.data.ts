@@ -1,4 +1,4 @@
-export const SITE_ORIGIN = 'https://mbuebua.me';
+export const SITE_ORIGIN = 'https://www.ackeem.dev';
 export const DEFAULT_PAGE_TITLE =
   'Ackeem Mbuebua — Développeur Front-end et Designer graphique à Lubumbashi';
 export const DEFAULT_PAGE_DESCRIPTION =

@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
 import { DEFAULT_PAGE_DESCRIPTION, DEFAULT_PAGE_TITLE } from './data/seo.data';
+import { PORTFOLIO_PROJECTS } from './data/projects.data';
 
 export const routes: Routes = [
   {
@@ -28,7 +29,14 @@ export const routes: Routes = [
       },
       {
         path: 'projets/:slug',
-        title: 'Étude de cas — Ackeem Mbuebua',
+        title: (route) => {
+          const project = PORTFOLIO_PROJECTS.find(
+            (item) => item.slug === route.paramMap.get('slug'),
+          );
+          return project
+            ? `${project.title} — Étude de cas | Ackeem Mbuebua`
+            : 'Projet introuvable — Ackeem Mbuebua';
+        },
         data: {
           seoDescription:
             'Découvrez la présentation, le rôle, les principales contributions et les technologies de ce projet.',

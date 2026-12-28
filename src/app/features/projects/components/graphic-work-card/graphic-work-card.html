@@ -37,6 +37,17 @@
     (click)="onDialogClick($event)"
   >
     @if (dialogOpen()) {
+      <button
+        #closeButton
+        class="graphic-dialog__close"
+        type="button"
+        [attr.aria-label]="'Fermer le visuel ' + work().title"
+        (click)="closeDialog()"
+      >
+        <svg aria-hidden="true" viewBox="0 0 24 24">
+          <path d="M6 6 18 18M18 6 6 18" />
+        </svg>
+      </button>
       <div class="graphic-dialog__content">
         <div class="graphic-dialog__media">
           <img
@@ -49,18 +60,6 @@
         </div>
 
         <div class="graphic-dialog__details">
-          <button
-            #closeButton
-            class="graphic-dialog__close"
-            type="button"
-            [attr.aria-label]="'Fermer le visuel ' + work().title"
-            (click)="closeDialog()"
-          >
-            <svg aria-hidden="true" viewBox="0 0 24 24">
-              <path d="M6 6 18 18M18 6 6 18" />
-            </svg>
-          </button>
-
           <div>
             <p class="graphic-dialog__category">{{ work().category }}</p>
             <h2 [id]="'graphic-dialog-title-' + work().id">{{ work().title }}</h2>

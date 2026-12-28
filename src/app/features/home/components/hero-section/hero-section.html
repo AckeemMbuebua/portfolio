@@ -11,8 +11,9 @@
       </div>
 
       <p class="hero-description">
-        Je développe des interfaces web avec Angular et TypeScript, et je conçois des identités
-        visuelles et des supports de communication.
+        J’accompagne les entreprises et organisations dans la création de sites web, la mise en
+        place de messageries professionnelles et la conception de solutions numériques et
+        d’identités visuelles adaptées à leurs besoins.
       </p>
 
       <div class="hero-actions" aria-label="Actions principales">
@@ -24,7 +25,9 @@
         </a>
 
         @if (hasContact()) {
-          <a class="button button-secondary" routerLink="/" fragment="contact">Me contacter</a>
+          <a class="button button-secondary" routerLink="/" fragment="contact"
+            >Discuter de mon projet</a
+          >
         }
       </div>
 
@@ -46,5 +49,29 @@
     </div>
 
     <app-hero-visual />
+
+    <ol class="hero-domains" aria-label="Domaines principaux">
+      <li>
+        <span class="domain-number" aria-hidden="true">01</span>
+        <div>
+          <h2>Front-end</h2>
+          <p>Angular · TypeScript</p>
+        </div>
+      </li>
+      <li>
+        <span class="domain-number" aria-hidden="true">02</span>
+        <div>
+          <h2>UI/UX</h2>
+          <p>Interfaces · Responsive</p>
+        </div>
+      </li>
+      <li>
+        <span class="domain-number" aria-hidden="true">03</span>
+        <div>
+          <h2>Design graphique</h2>
+          <p>Identité · Supports</p>
+        </div>
+      </li>
+    </ol>
   </div>
 </section>
